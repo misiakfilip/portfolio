@@ -17,7 +17,9 @@ test('nawigacja desktop: przyciski przewijaja do sekcji (kotwice)', async ({ pag
     await links.nth(i).click();
     await page.waitForTimeout(1500);
     const top = await page.locator(`#${id}`).evaluate(e => Math.round(e.getBoundingClientRect().top));
-    expect.soft(Math.abs(top), `#${id} top po kliknieciu`).toBeLessThan(150);
+    // ostatnia sekcja moze byc nizsza niz okno: wtedy wystarczy koniec strony
+    const atEnd = await page.evaluate(() => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2);
+    if (!atEnd) expect.soft(Math.abs(top), `#${id} top po kliknieciu`).toBeLessThan(150);
   }
 });
 

@@ -40,7 +40,7 @@ const localize = <T extends { label: Record<Lang, string> }>(item: T) => ({ ...i
       <RichText paragraphs={content.about} />
     </ProjectSection>
 
-    {project.videoId && <YouTubeVideo videoId={project.videoId} title={t.video} />}
+    {project.videoId && <YouTubeVideo videoId={project.videoId} title={t.video} notice={t.videoNotice} loadLabel={t.videoLoad} />}
 
     <FeaturesList title={t.features} features={content.features} />
 

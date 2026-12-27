@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check": "astro check",
     "test:e2e": "playwright test --grep-invert @external",
     "test:e2e:full": "FULL=1 playwright test --grep-invert @external",
     "test:lighthouse": "node tests/lighthouse.mjs",

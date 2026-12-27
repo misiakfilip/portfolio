@@ -10,12 +10,7 @@ const { id = 'features', title, features } = Astro.props;
 ---
 
 <ProjectSection id={id} title={title}>
-  <ul class="space-y-3 list-none">
-    {features.map((feature) => (
-      <li class="flex items-start gap-3 text-body">
-        <span class="text-accent-2 text-xl" aria-hidden="true">✓</span>
-        <span>{feature}</span>
-      </li>
-    ))}
+  <ul class="list-disc ml-6 space-y-2 text-body max-w-[70ch]">
+    {features.map((feature) => <li>{feature}</li>)}
   </ul>
 </ProjectSection>

@@ -1,17 +1,16 @@
 ---
 // The whole home page for one language. Everything is static HTML; only TechCarousel and
 // GitHubRepos are hydrated (client:visible).
-import { Briefcase, GraduationCap } from 'lucide-react';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Hero from './Hero.astro';
 import Timeline from './Timeline.astro';
 import FeaturedProjects from './FeaturedProjects.astro';
 import Contact from './Contact.astro';
-import TechCarousel from './TechCarousel';
 import GitHubRepos from './GitHubRepos';
 import { config } from '../config';
 import { useTranslations, type Lang } from '../i18n';
+import { container, sectionTitle } from '../utils/ui';
 
 interface Props {
   lang: Lang;
@@ -47,30 +46,38 @@ const education = config.education[lang].map((e) => ({
     cvUrl={config.cvUrl}
   />
 
-  <section aria-labelledby="tech-title" class="py-16 border-t border-b border-line backdrop-blur-md bg-card">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-12">
-        <h2 id="tech-title" class="text-3xl md:text-4xl font-bold text-fg mb-4">{t.tech.title}</h2>
-        <p class="text-lg text-muted">{t.tech.subtitle}</p>
-      </div>
-      <TechCarousel client:visible technologies={config.technologies} labels={t.tech} />
+  <!-- Sections alternate: transparent (page background) and `section-solid`. -->
+  <section aria-labelledby="tech-title" class="section-solid py-16">
+    <div class={container}>
+      <h2 id="tech-title" class={sectionTitle}>{t.tech.title}</h2>
+      <p class="text-lg text-muted mb-8">{t.tech.subtitle}</p>
+      <dl>
+        {config.skills[lang].map(({ group, items }) => (
+          <div class="grid gap-x-8 gap-y-2 md:grid-cols-[14rem_1fr] border-t border-line py-4">
+            <dt class="font-semibold text-fg">{group}</dt>
+            <dd>
+              <ul class="flex flex-wrap gap-x-5 gap-y-1 list-none text-body">
+                {items.map((item) => <li>{item}</li>)}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
-  <Timeline id="about" title={t.about.title} subtitle={t.about.subtitle} items={experience} icon={Briefcase} />
-  <Timeline id="education" title={t.education.title} subtitle={t.education.subtitle} items={education} icon={GraduationCap} />
+  <Timeline id="about" title={t.about.title} subtitle={t.about.subtitle} items={experience} />
+  <Timeline solid id="education" title={t.education.title} subtitle={t.education.subtitle} items={education} />
 
   <FeaturedProjects lang={lang} projects={config.featuredProjects[lang]} />
 
-  <section id="repos" class="py-20 px-6 border-t border-line scroll-mt-16">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-fg mb-4">{t.repos.title}</h2>
-        <p class="text-lg sm:text-xl text-muted">{t.repos.subtitle}</p>
-      </div>
+  <section id="repos" class="section-solid py-16 scroll-mt-16">
+    <div class={container}>
+      <h2 class={sectionTitle}>{t.repos.title}</h2>
+      <p class="text-lg text-muted mb-8">{t.repos.subtitle}</p>
       <GitHubRepos client:visible username={config.username} pinned={config.pinnedRepos} lang={lang} labels={t.repos} />
       <noscript>
-        <p class="text-center text-body">
+        <p class="text-body">
           {t.repos.noscript} <a class="underline" href={config.social.github}>{config.social.github}</a>
         </p>
       </noscript>
@@ -79,8 +86,8 @@ const education = config.education[lang].map((e) => ({
 
   <Contact lang={lang} email={config.social.email} github={config.social.github} linkedin={config.social.linkedin} />
 
-  <footer slot="footer" class="py-8 border-t border-line backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-6 text-center text-muted">
+  <footer slot="footer" class="section-solid py-8">
+    <div class={`${container} text-muted`}>
       <p>© {new Date().getFullYear()} {config.name}. {t.footer.rights}</p>
     </div>
   </footer>

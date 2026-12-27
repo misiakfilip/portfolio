@@ -12,8 +12,8 @@ Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna
 - `src/pages/index.astro`, `src/pages/en/index.astro` – strona główna PL/EN (cienkie wrappery na `components/HomePage.astro`).
 - `src/pages/projects/[slug].astro`, `src/pages/en/projects/[slug].astro` – podstrony projektów (`getStaticPaths` z `src/i18n/projects.ts`, render w `components/ProjectPage.astro`).
 - `src/layouts/Layout.astro`, `ProjectLayout.astro` – układy i `<head>` (`lang`, `path` → `SeoHead`: canonical, hreflang, OG).
-- `src/components/*.astro` – statyczne sekcje strony głównej (Nav, Hero, Timeline, FeaturedProjects, Contact), `Background`, `ThemeScript` (inline w `<head>`), `ThemeToggle`, `BrandIcon` (inline SVG GitHub/LinkedIn/YouTube); `components/project/*.astro` – sekcje podstron projektów.
-- Wyspy React (jedyne, `client:visible`): `components/TechCarousel.tsx`, `components/GitHubRepos.tsx` (+ `RepoModal.tsx` na natywnym `<dialog>`, `utils/githubRepos.ts` – fetch REST API z cache w sessionStorage, `utils/renderReadme.ts` – marked + DOMPurify, `import()` dopiero po otwarciu modala). Nic innego nie jest hydratowane.
+- `src/components/*.astro` – statyczne sekcje strony głównej (Nav, Hero, Timeline, FeaturedProjects, Contact; lista technologii w `HomePage`), `Background`, `ThemeScript` (inline w `<head>`), `ThemeToggle`, `BrandIcon` (inline SVG GitHub/LinkedIn/YouTube); `components/project/*.astro` – sekcje podstron projektów.
+- Wyspa React (jedyna, `client:visible`): `components/GitHubRepos.tsx` (+ `RepoModal.tsx` na natywnym `<dialog>`, `utils/githubRepos.ts` – fetch REST API z cache w sessionStorage, `utils/renderReadme.ts` – marked + DOMPurify, `import()` dopiero po otwarciu modala). Nic innego nie jest hydratowane.
 - `src/i18n/` – słowniki `pl.ts`/`en.ts`, `projects.ts` (treści podstron), helpery. `src/config.ts` – dane osobowe, projekty wyróżnione, `pinnedRepos`.
 - `src/utils/loadGalleryImages.ts`, `withBase.ts`, `youtube.ts` (atrybuty iframe: nocookie, lazy); `src/styles/global.css`; `src/assets/` (obrazy optymalizowane przez astro:assets, `projects/` zrzuty ekranu, `avatar.webp`); `public/` (tylko statyczne: favicon, robots).
 
@@ -31,6 +31,7 @@ Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna
 ## Komendy
 - `npm ci` – instalacja
 - `npm run dev` – serwer dev
+- `npm run check` – typy (`astro check`)
 - `npm run build` – build do `dist/`
 - `npm run preview` – podgląd buildu
 - `npx astro check` – typy (0 errors / 0 warnings / 0 hints), `npm run test:images` – budżet rozmiaru obrazów w `dist/`, `npm run test:dist` – skan `dist/**/*.html` pod kątem prefiksu `/portfolio/`.
@@ -42,6 +43,7 @@ Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna
 - Job `test`: build, `astro check`, `test:dist`, `test:images`, Playwright (chromium + mobile-chrome; raport `playwright-report` jako artefakt przy porażce), `test:lhci`, `npm audit --audit-level=critical --omit=dev` (informacyjnie, `continue-on-error` do migracji na Astro 7). `deploy` wymaga `build` i `test`, działa tylko dla push na `main`.
 
 ## Konwencje
+- Zasady wyglądu: `ANTI_SLOP.md`, stan i decyzje: `docs/DESIGN.md`. Wspólne klasy przycisków i kontenera: `src/utils/ui.ts`.
 - Wszystko bez stanu to `.astro` (zero JS); React tylko dla interaktywnych wysp. Ikony: `lucide-react` renderowane po stronie serwera.
 - Stylowanie klasami Tailwind inline.
 - Obrazy przez `astro:assets` (`<Picture>`/`<Image>`: AVIF+WebP, srcset, width/height); pliki w `src/assets/` (zrzuty projektów: `src/assets/projects/`, wyszukiwanie po nazwie w `src/utils/projectImages.ts`), nie w `public/`. Alt zrzutów: `imageAlts` w `src/i18n/projects.ts`.

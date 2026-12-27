@@ -5,7 +5,7 @@ export const en: Dictionary = {
   meta: {
     homeTitle: 'Filip Misiak - Portfolio',
     homeDescription:
-      "Filip Misiak's portfolio - Software Engineer: web and mobile applications and games (React, Node.js, Unity, Unreal Engine).",
+      "Filip Misiak's portfolio - Software & Systems Engineer: web and mobile applications and games (React, Node.js, Unity, Unreal Engine).",
     projectTitleSuffix: 'Filip Misiak',
     notFoundTitle: '404 - Page not found',
     notFoundDescription: "Page not found. Go back to Filip Misiak's portfolio.",
@@ -30,15 +30,11 @@ export const en: Dictionary = {
     avatarAlt: 'GitHub profile picture',
   },
   tech: {
-    title: 'Technologies & Skills',
+    title: 'Technologies and skills',
     subtitle: 'Languages and tools I use',
-    pause: 'Pause auto-scroll',
-    play: 'Resume auto-scroll',
-    goToSlide: 'Go to slide {n}',
-    region: 'Technologies carousel',
   },
   about: {
-    title: 'About Me & Experience',
+    title: 'About me and experience',
     subtitle: 'My journey in the world of programming',
   },
   education: {
@@ -57,7 +53,6 @@ export const en: Dictionary = {
     title: 'GitHub Repositories',
     subtitle: 'Data fetched live from the GitHub API',
     pinnedTitle: 'Selected repositories',
-    pinnedBadge: 'Selected',
     allTitle: 'Other repositories',
     search: 'Search projects...',
     allLanguages: 'All languages',
@@ -86,15 +81,13 @@ export const en: Dictionary = {
     title: 'Get In Touch',
     subtitle: 'Want to talk about a project? Send me a message!',
     sendEmail: 'Send Email',
-    or: 'or',
-    findMe: 'Find me on:',
   },
   footer: {
     rights: 'All rights reserved.',
   },
   project: {
-    backToPortfolio: '← Back to portfolio',
-    backToHome: '← Back to the home page',
+    backToPortfolio: 'Back to portfolio',
+    backToHome: 'Back to the home page',
     github: 'GitHub',
     demo: 'Demo',
     about: 'About the project',
@@ -105,6 +98,8 @@ export const en: Dictionary = {
     downloads: 'Downloads',
     links: 'Useful links',
     video: 'Gameplay - demonstration',
+    videoNotice: 'Playing the video connects your browser to YouTube (Google), which may store data on your device.',
+    videoLoad: 'Load video',
   },
   notFound: {
     message: 'Page not found',

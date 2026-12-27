@@ -1,6 +1,22 @@
 ---
-// Fixed page background (gradient + slowly pulsing tint) for both themes.
+// Fixed page background for both themes: accent glow plus faint circuit traces. The base colour is
+// on <body> (--page). Sections with `section-solid` scroll over it and cover it.
 ---
 
-<div class="fixed inset-0 -z-10 bg-linear-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950"></div>
-<div class="fixed inset-0 -z-10 bg-linear-to-tr from-purple-200/40 via-transparent to-cyan-200/40 dark:from-purple-950/20 dark:to-cyan-950/20 animate-gradient"></div>
+<div aria-hidden="true" class="page-glow fixed inset-0 -z-10 pointer-events-none">
+  <svg class="w-full h-full text-accent opacity-10" fill="none" stroke="currentColor" stroke-width="1">
+    <defs>
+      <pattern id="circuit" width="320" height="320" patternUnits="userSpaceOnUse">
+        <path d="M0 40H70L100 70H180M186 70H230L250 50V0M40 320V250L70 220V150M70 144V120L40 90H0" />
+        <path d="M120 320V270L150 240H230L260 210V160H320M140 140H200L230 110H320M140 140V190L120 210" />
+        <path d="M250 320V290L280 260H320M0 260H14M250 0V0" />
+        <circle cx="183" cy="70" r="3" />
+        <circle cx="70" cy="147" r="3" />
+        <circle cx="137" cy="140" r="3" />
+        <circle cx="120" cy="213" r="3" />
+        <circle cx="17" cy="260" r="3" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#circuit)" />
+  </svg>
+</div>

@@ -6,6 +6,7 @@ import { withBase } from '../utils/withBase';
 import Background from '../components/Background.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import { container, primaryButton, secondaryButton } from '../utils/ui';
 import { localizedPath, otherLang, useTranslations, type Lang } from '../i18n';
 
 interface Props {
@@ -41,41 +42,26 @@ const fullTitle = `${title} - ${dictionary.meta.projectTitleSuffix}`;
   <body class="min-h-screen relative overflow-x-hidden">
     <Background />
 
-    <nav aria-label={dictionary.nav.label} class="fixed top-0 left-0 right-0 z-50 bg-card backdrop-blur-xl border-b border-line">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 md:py-4">
-        <div class="flex items-center justify-between gap-3">
-          <a href={home} class={`text-base sm:text-xl font-bold text-fg hover:text-accent transition-colors rounded`}>
+    <nav aria-label={dictionary.nav.label} class="fixed top-0 left-0 right-0 z-50 glass border-b border-line">
+      <div class={`${container} py-3`}>
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <a href={home} class="inline-flex items-center min-h-11 text-base sm:text-xl font-bold text-fg hover:text-accent transition-[color]">
             {t.backToPortfolio}
           </a>
 
-          <div class="flex items-center gap-2 sm:gap-4">
+          <div class="flex items-center gap-2">
             {github && (
-              <a
-                href={github}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={`px-3 sm:px-4 py-2 bg-card hover:bg-card-hover text-fg rounded-lg transition-colors backdrop-blur-md border border-line`}
-              >
+              <a href={github} target="_blank" rel="noopener noreferrer" class={secondaryButton}>
                 {t.github}
               </a>
             )}
             {demo && (
-              <a
-                href={demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={`px-3 sm:px-4 py-2 bg-purple-700 hover:bg-purple-800 text-white rounded-lg transition-colors`}
-              >
+              <a href={demo} target="_blank" rel="noopener noreferrer" class={primaryButton}>
                 {t.demo}
               </a>
             )}
             <ThemeToggle label={dictionary.nav.theme} />
-            <a
-              href={localizedPath(other, path)}
-              hreflang={other}
-              aria-label={dictionary.nav.switchLabel}
-              class={`px-3 py-2 bg-purple-700 hover:bg-purple-800 text-white rounded-lg transition-colors font-medium`}
-            >
+            <a href={localizedPath(other, path)} hreflang={other} aria-label={dictionary.nav.switchLabel} class={secondaryButton}>
               {dictionary.nav.switchShort}
             </a>
           </div>
@@ -83,30 +69,28 @@ const fullTitle = `${title} - ${dictionary.meta.projectTitleSuffix}`;
       </div>
     </nav>
 
-    <main id="main" class="pt-28 md:pt-32 pb-20 px-6">
-      <div class="max-w-5xl mx-auto">
-        <header class="pb-12">
-          <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold text-fg mb-6 wrap-break-word">{title}</h1>
-          <p class="text-lg sm:text-xl text-body mb-8">{description}</p>
+    <main id="main" class="pt-32 pb-16">
+      <div class={container}>
+        <div class="max-w-4xl">
+          <header class="pb-12">
+            <h1 class="text-3xl md:text-5xl font-bold text-fg mb-6 wrap-break-word">{title}</h1>
+            <p class="text-lg text-body mb-6 max-w-[65ch]">{description}</p>
 
-          {technologies.length > 0 && (
-            <ul class="flex flex-wrap gap-3 list-none">
-              {technologies.map((tech) => (
-                <li class="px-4 py-2 bg-chip border border-line text-chip-fg rounded-full text-sm font-medium backdrop-blur-sm">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          )}
-        </header>
+            {technologies.length > 0 && (
+              <ul class="flex flex-wrap gap-x-4 gap-y-1 list-none text-muted">
+                {technologies.map((tech) => <li>{tech}</li>)}
+              </ul>
+            )}
+          </header>
 
-        <slot />
+          <slot />
+        </div>
       </div>
     </main>
 
-    <footer class="py-8 border-t border-line bg-transparent backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-6 text-center text-muted">
-        <a href={home} class={`text-accent-2 hover:underline transition-colors rounded`}>
+    <footer class="py-8 border-t border-line">
+      <div class={container}>
+        <a href={home} class="inline-flex items-center min-h-11 text-accent-2 hover:underline">
           {t.backToHome}
         </a>
       </div>
