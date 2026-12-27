@@ -2,6 +2,8 @@
 // Light/dark switch: a plain button, state lives in <html class="dark"> + localStorage (no React).
 import { Moon, Sun } from 'lucide-react';
 
+import { iconButton } from '../utils/ui';
+
 interface Props {
   label: string;
   class?: string;
@@ -15,10 +17,10 @@ const { label, class: className = '' } = Astro.props;
   data-theme-toggle
   aria-label={label}
   aria-pressed="false"
-  class={`inline-flex items-center justify-center size-10 rounded-lg text-fg hover:text-accent transition-colors ${className}`}
+  class={`${iconButton} ${className}`}
 >
-  <Sun size={20} aria-hidden="true" className="hidden dark:block" />
-  <Moon size={20} aria-hidden="true" className="dark:hidden" />
+  <Sun size={20} strokeWidth={1.5} aria-hidden="true" className="hidden dark:block" />
+  <Moon size={20} strokeWidth={1.5} aria-hidden="true" className="dark:hidden" />
 </button>
 
 <script>

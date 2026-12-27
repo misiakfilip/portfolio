@@ -1,5 +1,4 @@
 ---
-import { ExternalLink } from 'lucide-react';
 import ProjectSection from './ProjectSection.astro';
 
 interface Props {
@@ -12,7 +11,6 @@ const { id = 'links', title, links } = Astro.props;
 
 {links.length > 0 && (
   <ProjectSection id={id} title={title}>
-    <ExternalLink slot="icon" className="text-accent-2" size={28} aria-hidden="true" />
     <ul class="space-y-3 list-none">
       {links.map((link) => (
         <li>
@@ -20,13 +18,10 @@ const { id = 'links', title, links } = Astro.props;
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex items-center justify-between p-4 bg-card hover:bg-card-hover rounded-lg border border-line hover:border-accent-2 transition-all"
+            class="block p-4 bg-card border border-line hover:border-accent-2 transition-[border-color]"
           >
-            <span>
-              <span class="block text-fg font-semibold group-hover:text-accent-2 transition-colors">{link.label}</span>
-              {link.description && <span class="block text-muted text-sm mt-1">{link.description}</span>}
-            </span>
-            <ExternalLink className="text-muted group-hover:text-accent-2 transition-colors" size={20} aria-hidden="true" />
+            <span class="block text-fg font-semibold">{link.label}</span>
+            {link.description && <span class="block text-muted mt-1">{link.description}</span>}
           </a>
         </li>
       ))}

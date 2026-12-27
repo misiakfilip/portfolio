@@ -67,52 +67,22 @@ for (const [lang, path] of [['pl', ''], ['en', 'en/']] as const) {
       for (const id of SECTIONS) await expect(page.locator(`#${id}`), `#${id}`).toBeAttached();
       await expect(page.locator('h1')).toContainText('Filip Misiak');
       await expect(page.locator('#about')).toContainText('Comtrade');
-      await expect(page.locator('#education')).toContainText(lang === 'pl' ? 'Studia I Stopnia' : 'Bachelor');
+      await expect(page.locator('#education')).toContainText(lang === 'pl' ? 'studia licencjackie' : 'bachelor');
       await expect(page.locator('#projects')).toContainText('Skarbnik');
       await expect(page.locator('#contact a[href^="mailto:"]').first()).toBeAttached();
-      // wszystkie technologie sa w DOM (karuzela renderuje je po stronie serwera)
+      // wszystkie technologie sa w statycznym HTML
       expect(await page.locator('section[aria-labelledby=tech-title] li').count()).toBeGreaterThanOrEqual(18);
       // menu mobilne jest natywnym <details> - ma te same pozycje bez JS
       expect(await page.locator('details#mobile-nav a[href^="#"]').count()).toBe(NAV_ITEMS);
       await ctx.close();
     });
 
-    test('tylko dwie wyspy React (karuzela i repozytoria), brak spinnera "Loading portfolio"', async ({ page }) => {
+    test('tylko jedna wyspa React (repozytoria), brak spinnera "Loading portfolio"', async ({ page }) => {
       const html = await (await page.request.get(path)).text();
-      expect((html.match(/<astro-island/g) ?? []).length).toBe(2);
+      expect((html.match(/<astro-island/g) ?? []).length).toBe(1);
       expect(html).not.toMatch(/Loading portfolio/i);
       expect(html, "spinner w znacznikach").not.toMatch(/class="[^"]*animate-spin/);
       expect(html).not.toMatch(/client="load"/);
-    });
-
-    test('karuzela technologii: reduced motion = brak auto-przewijania, przycisk pauzy dziala', async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto(path);
-      const group = page.locator('[aria-roledescription=carousel]');
-      await group.scrollIntoViewIfNeeded();
-      const active = group.locator('button[aria-current]');
-      await expect(active).toHaveCount(1);
-      const before = await active.getAttribute('aria-label');
-      await page.waitForTimeout(4600);
-      expect(await active.getAttribute('aria-label'), 'aktywny slajd nie zmienia sie przy reduced motion').toBe(before);
-      // uzytkownik moze jawnie wznowic, a potem wstrzymac
-      await group.getByRole('button', { name: /Resume|Wznów/ }).click();
-      await expect(group.getByRole('button', { name: /Pause|Wstrzymaj/ })).toBeVisible();
-    });
-
-    test('karuzela technologii: bez reduced motion przewija sie i da sie wstrzymac', async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'no-preference' });
-      await page.goto(path);
-      const group = page.locator('[aria-roledescription=carousel]');
-      await group.scrollIntoViewIfNeeded();
-      const label = () => group.locator('button[aria-current]').getAttribute('aria-label');
-      const before = await label();
-      await expect.poll(label, { timeout: 8000 }).not.toBe(before);
-      await group.getByRole('button', { name: /Pause|Wstrzymaj/ }).click();
-      await page.mouse.move(0, 0);
-      const paused = await label();
-      await page.waitForTimeout(4600);
-      expect(await label()).toBe(paused);
     });
   });
 }

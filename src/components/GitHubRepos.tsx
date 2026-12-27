@@ -2,10 +2,10 @@
 // Island (client:visible). Renders a fixed-height skeleton on the server and until the data arrives,
 // so the section does not shift the layout; errors (rate limit, network) are shown in the UI.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, Star, GitFork, Code, Calendar, Filter } from 'lucide-react';
 import type { Dictionary, Lang } from '../i18n';
 import { format } from '../i18n/format';
 import { RepoError, languageColor, loadRepos, type Repository, type RepoErrorKind } from '../utils/githubRepos';
+import { primaryButton, secondaryButton } from '../utils/ui';
 import { RepoModal } from './RepoModal';
 
 interface GitHubReposProps {
@@ -22,7 +22,7 @@ type LoadState =
   | { status: 'ready'; repos: Repository[] };
 
 const PAGE_SIZE = 6;
-const CARD_HEIGHT = 'h-60'; // fixed, so skeleton and real cards have identical height
+const CARD_HEIGHT = 'h-64'; // fixed, so skeleton and real cards have identical height
 const GRID = 'grid md:grid-cols-2 lg:grid-cols-3 gap-6';
 
 const GitHubRepos = ({ username, pinned, lang, labels }: GitHubReposProps) => {
@@ -90,14 +90,14 @@ const GitHubRepos = ({ username, pinned, lang, labels }: GitHubReposProps) => {
 
   if (state.status === 'error') {
     return (
-      <div role="alert" className="max-w-xl mx-auto text-center py-10">
+      <div role="alert" className="max-w-xl py-10">
         <p className="text-lg text-body mb-6">
           {state.kind === 'rate-limit' ? labels.errorRateLimit : labels.errorNetwork}
         </p>
         <button
           type="button"
           onClick={retry}
-          className={`px-6 py-3 bg-purple-700 hover:bg-purple-800 text-white rounded-lg font-semibold transition-colors`}
+          className={primaryButton}
         >
           {labels.retry}
         </button>
@@ -115,11 +115,11 @@ const GitHubRepos = ({ username, pinned, lang, labels }: GitHubReposProps) => {
     <div>
       {showPinned && (
         <div className="mb-16">
-          <h3 className="text-2xl md:text-3xl font-bold text-fg mb-8 text-center">{labels.pinnedTitle}</h3>
+          <h3 className="text-2xl font-bold text-fg mb-8">{labels.pinnedTitle}</h3>
           <ul className={`${GRID} list-none`}>
             {pinnedRepos.map((repo) => (
               <li key={repo.id}>
-                <RepoCard repo={repo} onOpen={openRepo} labels={labels} dateFormat={dateFormat} badge />
+                <RepoCard repo={repo} onOpen={openRepo} labels={labels} dateFormat={dateFormat} />
               </li>
             ))}
           </ul>
@@ -127,11 +127,10 @@ const GitHubRepos = ({ username, pinned, lang, labels }: GitHubReposProps) => {
       )}
 
       <div>
-        <h3 className="text-2xl md:text-3xl font-bold text-fg mb-6 text-center">{labels.allTitle}</h3>
+        <h3 className="text-2xl font-bold text-fg mb-6">{labels.allTitle}</h3>
 
-        <div className="mb-4 flex flex-col md:flex-row gap-4 max-w-4xl mx-auto">
+        <div className="mb-4 flex flex-col md:flex-row gap-4 max-w-4xl">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" size={20} aria-hidden="true" />
             <input
               type="search"
               placeholder={labels.search}
@@ -141,12 +140,11 @@ const GitHubRepos = ({ username, pinned, lang, labels }: GitHubReposProps) => {
                 setSearch(e.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              className={`w-full h-12 pl-10 pr-4 bg-card backdrop-blur-md border border-line rounded-lg text-fg placeholder:text-muted`}
+              className="w-full h-12 px-4 bg-panel border border-line rounded-(--radius-control) text-fg placeholder:text-muted"
             />
           </div>
 
           <div className="relative">
-            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" size={20} aria-hidden="true" />
             <select
               value={languageFilter}
               aria-label={labels.filterByLanguage}
@@ -154,7 +152,7 @@ const GitHubRepos = ({ username, pinned, lang, labels }: GitHubReposProps) => {
                 setLanguageFilter(e.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              className="h-12 w-full pl-10 pr-8 bg-white dark:bg-slate-800 border border-line rounded-lg text-fg appearance-none cursor-pointer"
+              className="h-12 w-full px-4 bg-panel border border-line rounded-(--radius-control) text-fg cursor-pointer"
             >
               <option value="all">{labels.allLanguages}</option>
               {languages.map((l) => (
@@ -166,15 +164,15 @@ const GitHubRepos = ({ username, pinned, lang, labels }: GitHubReposProps) => {
           </div>
         </div>
 
-        <div className="h-8 mb-4 flex items-center justify-center gap-6 text-muted">
+        <div className="h-11 mb-4 flex items-center gap-6 text-muted tabular-nums">
           <p aria-live="polite">{format(labels.found, { count: filtered.length })}</p>
           {hasForks && (
-            <label className="flex items-center gap-2 cursor-pointer">
+            <label className="flex items-center gap-2 min-h-11 cursor-pointer">
               <input
                 type="checkbox"
                 checked={includeForks}
                 onChange={(e) => setIncludeForks(e.target.checked)}
-                className="size-4 accent-purple-600"
+                className="size-4 accent-btn"
               />
               {labels.includeForks}
             </label>
@@ -182,7 +180,7 @@ const GitHubRepos = ({ username, pinned, lang, labels }: GitHubReposProps) => {
         </div>
 
         {filtered.length === 0 ? (
-          <p className="text-center py-12 text-lg text-muted">{labels.noResults}</p>
+          <p className="py-12 text-lg text-muted">{labels.noResults}</p>
         ) : (
           <ul className={`${GRID} list-none`}>
             {filtered.slice(0, visibleCount).map((repo) => (
@@ -194,11 +192,11 @@ const GitHubRepos = ({ username, pinned, lang, labels }: GitHubReposProps) => {
         )}
 
         {filtered.length > visibleCount && (
-          <div className="text-center mt-8">
+          <div className="mt-8">
             <button
               type="button"
               onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-              className={`px-6 py-3 border-2 border-accent text-accent hover:bg-chip rounded-lg font-semibold transition-colors`}
+              className={secondaryButton}
             >
               {labels.showMore}
             </button>
@@ -218,69 +216,47 @@ interface RepoCardProps {
   onOpen: (repo: Repository, trigger: HTMLElement) => void;
   labels: Dictionary['repos'];
   dateFormat: Intl.DateTimeFormat;
-  badge?: boolean;
 }
 
-const RepoCard = ({ repo, onOpen, labels, dateFormat, badge }: RepoCardProps) => (
+const RepoCard = ({ repo, onOpen, labels, dateFormat }: RepoCardProps) => (
   <article
-    className={`relative ${CARD_HEIGHT} overflow-hidden bg-card backdrop-blur-md rounded-lg p-6 border border-line hover:border-accent-2 hover:shadow-2xl hover:shadow-cyan-500/20 transition-all duration-300 has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-accent-2 ${badge ? 'ring-2 ring-accent-2' : ''}`}
+    className={`relative ${CARD_HEIGHT} overflow-hidden bg-card p-6 border border-line hover:border-accent-2 transition-[border-color] has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-accent-2`}
   >
-    <div className="flex items-start justify-between gap-2 mb-3">
-      <h4 className="text-xl font-semibold text-fg flex items-center gap-2 flex-1 min-w-0">
-        <Code size={20} className="text-accent shrink-0" aria-hidden="true" />
-        {/* Stretched button: the whole card is clickable and keyboard-operable. */}
-        <button
-          type="button"
-          onClick={(e) => onOpen(repo, e.currentTarget)}
-          aria-haspopup="dialog"
-          className="truncate text-left cursor-pointer after:absolute after:inset-0 focus-visible:outline-none"
-        >
-          {repo.name}
-        </button>
-      </h4>
-      {badge && (
-        <span className="text-xs bg-chip border border-line text-chip-fg px-2 py-1 rounded-full shrink-0">
-          {labels.pinnedBadge}
+    <h4 className="text-xl font-semibold text-fg mb-3 flex">
+      {/* Stretched button: the whole card is clickable and keyboard-operable. */}
+      <button
+        type="button"
+        onClick={(e) => onOpen(repo, e.currentTarget)}
+        aria-haspopup="dialog"
+        className="truncate text-left cursor-pointer after:absolute after:inset-0 focus-visible:outline-none"
+      >
+        {repo.name}
+      </button>
+    </h4>
+
+    <p className="text-body mb-4 line-clamp-2 min-h-12">{repo.description || labels.noDescription}</p>
+
+    <div className="flex flex-wrap items-center gap-x-4 text-sm text-muted tabular-nums mb-2">
+      {repo.language && (
+        <span className="flex items-center gap-1">
+          <span className="size-3" style={{ backgroundColor: languageColor(repo.language) }}></span>
+          {repo.language}
         </span>
       )}
-    </div>
-
-    <p className="text-body text-sm mb-4 line-clamp-2 min-h-10">
-      {repo.description || labels.noDescription}
-    </p>
-
-    <div className="flex items-center gap-4 text-sm text-muted mb-4">
-      {repo.language && (
-        <div className="flex items-center gap-1">
-          <span className="w-3 h-3 rounded-full" style={{ backgroundColor: languageColor(repo.language) }}></span>
-          <span>{repo.language}</span>
-        </div>
-      )}
-      <div className="flex items-center gap-1">
-        <Star size={14} aria-hidden="true" />
-        <span>{repo.stargazers_count}</span>
-      </div>
-      <div className="flex items-center gap-1">
-        <GitFork size={14} aria-hidden="true" />
-        <span>{repo.forks_count}</span>
-      </div>
-    </div>
-
-    <div className="flex items-center gap-2 text-xs text-muted mb-4">
-      <Calendar size={14} aria-hidden="true" />
       <span>
-        {labels.updated}: {dateFormat.format(new Date(repo.pushed_at))}
+        {repo.stargazers_count} {labels.stars}
+      </span>
+      <span>
+        {repo.forks_count} {labels.forks}
       </span>
     </div>
 
+    <p className="text-sm text-muted tabular-nums mb-3">
+      {labels.updated}: {dateFormat.format(new Date(repo.pushed_at))}
+    </p>
+
     {repo.topics.length > 0 && (
-      <ul className="flex flex-wrap gap-2 list-none max-h-7 overflow-hidden">
-        {repo.topics.slice(0, 3).map((topic) => (
-          <li key={topic} className="px-2 py-1 bg-chip text-chip-fg text-xs rounded-full">
-            {topic}
-          </li>
-        ))}
-      </ul>
+      <p className="text-sm text-muted truncate">{repo.topics.slice(0, 3).join(', ')}</p>
     )}
   </article>
 );
@@ -291,21 +267,21 @@ const ReposSkeleton = ({ pinnedCount, labels }: { pinnedCount: number; labels: D
     <span className="sr-only">{labels.loading}</span>
     {pinnedCount > 0 && (
       <div className="mb-16" aria-hidden="true">
-        <div className="h-9 mb-8"></div>
+        <div className="h-8 mb-8"></div>
         <div className={GRID}>
           {Array.from({ length: pinnedCount }, (_, i) => (
-            <div key={i} className={`${CARD_HEIGHT} rounded-lg bg-card border border-line motion-safe:animate-pulse`}></div>
+            <div key={i} className={`${CARD_HEIGHT} bg-card border border-line`}></div>
           ))}
         </div>
       </div>
     )}
     <div aria-hidden="true">
-      <div className="h-9 mb-6"></div>
-      <div className="h-12 mb-4 max-w-4xl mx-auto rounded-lg bg-card"></div>
-      <div className="h-8 mb-4"></div>
+      <div className="h-8 mb-6"></div>
+      <div className="h-12 mb-4 max-w-4xl bg-card"></div>
+      <div className="h-11 mb-4"></div>
       <div className={GRID}>
         {Array.from({ length: PAGE_SIZE }, (_, i) => (
-          <div key={i} className={`${CARD_HEIGHT} rounded-lg bg-card border border-line motion-safe:animate-pulse`}></div>
+          <div key={i} className={`${CARD_HEIGHT} bg-card border border-line`}></div>
         ))}
       </div>
     </div>

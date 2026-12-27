@@ -1,10 +1,9 @@
 ---
-import { ExternalLink, Code } from 'lucide-react';
-import BrandIcon from './BrandIcon.astro';
 import type { FeaturedProject } from '../config';
 import { localizedPath, useTranslations, type Lang } from '../i18n';
 import { Image, Picture } from 'astro:assets';
 import { getProjectImage } from '../utils/projectImages';
+import { container, sectionTitle } from '../utils/ui';
 
 interface Props {
   lang: Lang;
@@ -13,89 +12,68 @@ interface Props {
 
 const { lang, projects } = Astro.props;
 const t = useTranslations(lang).featured;
-const button = 'flex items-center gap-2 px-4 py-2 rounded-lg transition-colors font-medium';
+
+// Each card is one link: the project subpage if there is one, otherwise the demo or the repository.
+const cards = projects.map((project) => {
+  const link = project.slug
+    ? { href: localizedPath(lang, `/projects/${project.slug}`), label: t.learnMore, external: false }
+    : project.demoUrl
+      ? { href: project.demoUrl, label: t.demo, external: true }
+      : { href: project.githubUrl!, label: t.github, external: true };
+  const image = project.image ? getProjectImage(project.image) : undefined;
+  return { project, link, image };
+});
 ---
 
 {projects.length > 0 && (
-  <section id="projects" class="py-20 px-6 scroll-mt-16">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-fg mb-4">{t.title}</h2>
-        <p class="text-lg sm:text-xl text-muted">{t.subtitle}</p>
-      </div>
+  <section id="projects" class="py-16 scroll-mt-16">
+    <div class={container}>
+      <h2 class={sectionTitle}>{t.title}</h2>
+      <p class="text-lg text-muted mb-8">{t.subtitle}</p>
 
-      <ul class="grid md:grid-cols-2 gap-8 list-none">
-        {projects.map((project) => (
-          <li class="bg-card backdrop-blur-md rounded-xl overflow-hidden shadow-lg border border-line hover:shadow-2xl hover:shadow-cyan-500/20 transition-all duration-300 hover:-translate-y-2">
-            <div class="relative aspect-video overflow-hidden bg-linear-to-br from-purple-600 to-cyan-400">
-              {project.image && getProjectImage(project.image) ? (
-                // TODO(owner): jednolite zrzuty 16:9 (np. 1600x900) dla kart, patrz Astro-audyt/PROPOZYCJA-OBRAZY.md
-                getProjectImage(project.image)!.format === 'svg' ? (
-                <Image
-                  src={getProjectImage(project.image)!}
-                  alt={t.previewAlt.replace('{title}', project.title)}
-                  format="svg"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-contain"
-                />
-                ) : (
-                <Picture
-                  src={getProjectImage(project.image)!}
-                  alt={t.previewAlt.replace('{title}', project.title)}
-                  formats={['avif']}
-                  fallbackFormat="webp"
-                  widths={[400, 640, 960]}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-contain"
-                />
-                )
-              ) : (
-                <div class="w-full h-full flex items-center justify-center">
-                  <Code size={80} aria-hidden="true" className="text-white/30" />
+      <ul class="grid md:grid-cols-2 gap-6 list-none">
+        {cards.map(({ project, link, image }) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class="flex h-full flex-col bg-card border border-line hover:border-accent-2 transition-[border-color]"
+            >
+              {image && (
+                <div class="aspect-video overflow-hidden border-b border-line">
+                  {image.format === 'svg' ? (
+                    <Image
+                      src={image}
+                      alt={t.previewAlt.replace('{title}', project.title)}
+                      format="svg"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <Picture
+                      src={image}
+                      alt={t.previewAlt.replace('{title}', project.title)}
+                      formats={['avif']}
+                      fallbackFormat="webp"
+                      widths={[400, 640, 960]}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-contain"
+                    />
+                  )}
                 </div>
               )}
-              <div class="absolute inset-0 bg-linear-to-t from-black/50 to-transparent"></div>
-            </div>
 
-            <div class="p-6">
-              <h3 class="text-2xl font-bold text-fg mb-3">{project.title}</h3>
-              <p class="text-body mb-4 leading-relaxed">{project.description}</p>
-
-              <ul class="flex flex-wrap gap-2 mb-6 list-none">
-                {project.technologies.map((tech) => (
-                  <li class="px-3 py-1 bg-chip border border-line text-chip-fg rounded-full text-sm font-medium">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-
-              <div class="flex gap-4 flex-wrap">
-                {project.slug ? (
-                  <a href={localizedPath(lang, `/projects/${project.slug}`)} class={`${button} bg-purple-700 hover:bg-purple-800 text-white`}>
-                    <ExternalLink size={18} aria-hidden="true" />
-                    {t.learnMore}
-                  </a>
-                ) : (
-                  <>
-                    {project.demoUrl && (
-                      <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class={`${button} bg-purple-700 hover:bg-purple-800 text-white`}>
-                        <ExternalLink size={18} aria-hidden="true" />
-                        {t.demo}
-                      </a>
-                    )}
-                    {project.githubUrl && (
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class={`${button} border-2 border-accent text-accent hover:bg-chip`}>
-                        <BrandIcon name="github" size={18} />
-                        {t.github}
-                      </a>
-                    )}
-                  </>
-                )}
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-2xl font-bold text-fg mb-3">{project.title}</h3>
+                <p class="text-body mb-4 leading-relaxed">{project.description}</p>
+                <p class="text-muted mb-4">{project.technologies.join(', ')}</p>
+                <p class="mt-auto font-semibold text-accent">{link.label}</p>
               </div>
-            </div>
+            </a>
           </li>
         ))}
       </ul>

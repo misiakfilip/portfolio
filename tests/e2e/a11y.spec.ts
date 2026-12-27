@@ -6,7 +6,7 @@ const SCHEMES = ['light', 'dark'] as const;
 
 for (const scheme of SCHEMES) for (const p of PAGES) {
   test(`axe /${p} (${scheme})`, async ({ page }, info) => {
-    // reduced motion: no carousel auto-advance or fade-in mid-scan (semi-transparent text would skew contrast)
+    // reduced motion: no colour transitions mid-scan
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.goto(p);
     await page.waitForLoadState('networkidle').catch(() => {});
@@ -25,13 +25,12 @@ for (const scheme of SCHEMES) for (const p of PAGES) {
   });
 }
 
-test('prefers-reduced-motion: tlo i karuzela nie sa animowane', async ({ page }) => {
+test('tlo jest statyczne, a reduced motion wylacza przejscia', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('');
-  const state = await page.evaluate(() => {
-    const bg = document.querySelector('.animate-gradient')!;
-    return { duration: getComputedStyle(bg).animationDuration, scroll: getComputedStyle(document.documentElement).scrollBehavior };
-  });
-  expect(parseFloat(state.duration)).toBeLessThan(0.001);
-  expect(state.scroll).toBe('auto');
+  const state = await page.evaluate(() => ({
+    animation: getComputedStyle(document.querySelector('.page-glow')!).animationName,
+    transition: getComputedStyle(document.querySelector('nav a')!).transitionProperty,
+  }));
+  expect(state).toEqual({ animation: 'none', transition: 'none' });
 });

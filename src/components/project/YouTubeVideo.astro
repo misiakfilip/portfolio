@@ -1,20 +1,39 @@
 ---
 // Rendered only when the project has a `videoId` (see ProjectPage.astro). Attributes: utils/youtube.ts.
-import BrandIcon from '../BrandIcon.astro';
+// Nothing is requested from YouTube until the visitor presses the button under the notice.
 import ProjectSection from './ProjectSection.astro';
 import { youtubeIframeAttrs } from '../../utils/youtube';
+import { secondaryButton } from '../../utils/ui';
 
 interface Props {
   id?: string;
   videoId: string;
   title: string;
+  notice: string;
+  loadLabel: string;
 }
-const { id = 'video', videoId, title } = Astro.props;
+const { id = 'video', videoId, title, notice, loadLabel } = Astro.props;
 ---
 
 <ProjectSection id={id} title={title}>
-  <span slot="icon" class="text-red-600 dark:text-red-500"><BrandIcon name="youtube" size={28} /></span>
-  <div class="relative w-full aspect-video">
-    <iframe class="absolute inset-0 w-full h-full rounded-lg" {...youtubeIframeAttrs(videoId, title)}></iframe>
+  <div data-video={JSON.stringify(youtubeIframeAttrs(videoId, title))} class="relative w-full aspect-video border border-line">
+    <div class="absolute inset-0 flex flex-col items-start justify-center gap-4 p-6">
+      <p class="text-body max-w-[65ch]">{notice}</p>
+      <button type="button" class={secondaryButton}>{loadLabel}</button>
+    </div>
   </div>
 </ProjectSection>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.className = 'absolute inset-0 w-full h-full';
+      for (const [name, value] of Object.entries(JSON.parse(box.dataset.video!))) {
+        frame.setAttribute(name.toLowerCase(), value === true ? '' : String(value));
+      }
+      box.replaceChildren(frame);
+      frame.focus();
+    });
+  });
+</script>

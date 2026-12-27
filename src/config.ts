@@ -16,13 +16,13 @@ export const config = {
   name: "Filip Misiak",
   username: "misiakfilip",
   title: {
-    pl: "Software Engineer",
-    en: "Software Engineer"
+    pl: "Software & Systems Engineer",
+    en: "Software & Systems Engineer"
   },
 
   bio: {
-    pl: "Pasjonat tworzenia aplikacji webowych, mobilnych oraz gier komputerowych. Specjalizuję się w technologiach takich jak React, Node.js, Unity i Unreal Engine.",
-    en: "Passionate about creating web and mobile applications, as well as computer games. I specialize in technologies like React, Node.js, Unity and Unreal Engine."
+    pl: "Tworzę oprogramowanie i infrastrukturę, na której działa: od kodu po serwery i sieć.",
+    en: "I build software and the infrastructure it runs on, from code to servers and networks."
   },
   
   // Social links
@@ -43,74 +43,126 @@ export const config = {
   // CV
   cvUrl: "/downloads/Filip_Misiak_CV_ENG.pdf" as string | undefined,
 
-  // Technology icons
-  technologies: [
-    { name: "Python", icon: "devicon-python-plain" },
-    { name: "Java", icon: "devicon-java-plain" },
-    { name: "JavaScript", icon: "devicon-javascript-plain" },
-    { name: "TypeScript", icon: "devicon-typescript-plain" },
-    { name: "C#", icon: "devicon-csharp-plain" },
-    { name: "PHP", icon: "devicon-php-plain" },
-    { name: "HTML5", icon: "devicon-html5-plain" },
-    { name: "CSS3", icon: "devicon-css3-plain" },
-    { name: "React", icon: "devicon-react-original" },
-    { name: "Node.js", icon: "devicon-nodejs-plain" },
-    { name: "Astro", icon: "devicon-astro-plain" },
-    { name: "Unreal Engine", icon: "devicon-unrealengine-original" },
-    { name: "Android", icon: "devicon-android-plain" },
-    { name: ".NET", icon: "devicon-dotnetcore-plain" },
-    { name: "SQL", icon: "devicon-mysql-plain" },
-    { name: "MongoDB", icon: "devicon-mongodb-plain" },
-    { name: "Unity", icon: "🎮" },
-    { name: "Power Apps", icon: "⚡" },
-  ],
+  // Skills, grouped
+  skills: {
+    pl: [
+      {
+        group: 'Programowanie',
+        items: ['Python', 'TypeScript', 'C#', 'C++', 'PowerShell', 'Bash', 'Node.js', 'NestJS', 'FastAPI', 'REST', 'GraphQL', 'Next.js', 'React', 'Astro', 'TanStack', 'Tailwind CSS', 'Vendure', 'Meilisearch', 'HTML5', 'CSS3', '.NET', 'Unity', 'Unreal Engine'],
+      },
+      {
+        group: 'Bazy danych',
+        items: ['SQL', 'PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'SQLite', 'Redis', 'ChromaDB', 'Neo4j'],
+      },
+      {
+        group: 'DevOps',
+        items: ['Git', 'Docker', 'GitHub Actions (CI/CD)', 'Cloudflare (Workers, DNS)', 'nginx', 'Caddy', 'GlitchTip', 'Hatchet'],
+      },
+      {
+        group: 'Administracja',
+        items: ['Windows Server', 'Active Directory', 'Linux', 'Microsoft 365', 'SharePoint', 'ERPNext', 'Hyper-V', 'VMware', 'VirtualBox'],
+      },
+      {
+        group: 'Sieci i bezpieczeństwo',
+        items: ['TCP/IP', 'DNS', 'DHCP', 'VLAN', 'VPN', 'Wi-Fi', 'Konfiguracja routerów i przełączników', 'Firewall', 'SSH', 'Certyfikaty SSL/TLS', 'Szyfrowane kopie zapasowe'],
+      },
+      {
+        group: 'Sprzęt i wsparcie',
+        items: ['Diagnostyka', 'Naprawa', 'Składanie i modernizacja komputerów', 'Instalacja systemów', 'Helpdesk', 'Zdalna pomoc (TeamViewer)'],
+      },
+      {
+        group: 'Języki obce',
+        items: ['Polski (ojczysty)', 'Angielski (C1)', 'Niemiecki (A1)', 'Hiszpański (A1)'],
+      },
+    ],
+    en: [
+      {
+        group: 'Programming',
+        items: ['Python', 'TypeScript', 'C#', 'C++', 'PowerShell', 'Bash', 'Node.js', 'NestJS', 'FastAPI', 'REST', 'GraphQL', 'Next.js', 'React', 'Astro', 'TanStack', 'Tailwind CSS', 'Vendure', 'Meilisearch', 'HTML5', 'CSS3', '.NET', 'Unity', 'Unreal Engine'],
+      },
+      {
+        group: 'Databases',
+        items: ['SQL', 'PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'SQLite', 'Redis', 'ChromaDB', 'Neo4j'],
+      },
+      {
+        group: 'DevOps',
+        items: ['Git', 'Docker', 'GitHub Actions (CI/CD)', 'Cloudflare (Workers, DNS)', 'nginx', 'Caddy', 'GlitchTip', 'Hatchet'],
+      },
+      {
+        group: 'Administration',
+        items: ['Windows Server', 'Active Directory', 'Linux', 'Microsoft 365', 'SharePoint', 'ERPNext', 'Hyper-V', 'VMware', 'VirtualBox'],
+      },
+      {
+        group: 'Networking and security',
+        items: ['TCP/IP', 'DNS', 'DHCP', 'VLAN', 'VPN', 'Wi-Fi', 'Router and switch configuration', 'Firewall', 'SSH', 'SSL/TLS certificates', 'Encrypted backups'],
+      },
+      {
+        group: 'Hardware and support',
+        items: ['Diagnostics', 'Repair', 'PC assembly and upgrades', 'OS installation', 'Helpdesk', 'Remote support (TeamViewer)'],
+      },
+      {
+        group: 'Languages',
+        items: ['Polish (native)', 'English (C1)', 'German (A1)', 'Spanish (A1)'],
+      },
+    ],
+  },
   
 // Timeline doświadczenia
 experience: {
   pl: [
     {
-      period: "2019",
-      title: "Praktykant - Serwisant sprzętu komputerowego",
-      company: "Comtrade",
+      period: "Wrzesień 2019 – Październik 2019",
+      title: "Praktykant serwisu sprzętu komputerowego",
+      company: "Comtrade, Bielsko-Biała",
       description: "Miesięczna praktyka jako serwisant sprzętu komputerowego. Diagnozowanie usterek, modernizacja podzespołów oraz wsparcie techniczne dla klientów.",
       technologies: ["Hardware", "Serwis IT", "Diagnostyka"]
     },
     {
-      period: "2023",
-      title: "Praktykant – Programista aplikacji biznesowych",
-      company: "TIM S.A.",
-      description: "Dwumiesięczne praktyki polegające na budowaniu aplikacji biznesowych z wykorzystaniem Power Apps. Automatyzacja procesów i integracja z usługami Microsoft.",
+      period: "Sierpień 2023 – Wrzesień 2023",
+      title: "Informatyk praktykant",
+      company: "TIM S.A., Bielsko-Biała",
+      description: "Dwumiesięczne praktyki polegające na budowaniu aplikacji biznesowych z wykorzystaniem Power Apps. Automatyzacja procesów i integracja z usługami Microsoft.",
       technologies: ["Power Apps", "Microsoft 365", "Power Automate"]
     },
     {
-      period: "2024",
-      title: "Praktykant – Software Developer",
-      company: "Albus-IT",
+      period: "Luty 2024 – Czerwiec 2024",
+      title: "Programista praktykant",
+      company: "Albus IT, Bielsko-Biała",
       description: "Czteromiesięczna praktyka przy wdrożeniach systemu ERP (enova365): pomoc przy migracji danych, konfiguracji systemu, integracji modułów oraz testowaniu procesów biznesowych.",
       technologies: ["enova365", "ERP", "Migracja danych", "Integracje systemowe"]
+    },
+    {
+      period: "Marzec 2026 – Lipiec 2026",
+      title: "Programista praktykant",
+      company: "Ozy Automation, Bielsko-Biała",
     }
   ],
   en: [
     {
-      period: "2019",
-      title: "IT Technician Intern",
-      company: "Comtrade",
+      period: "September 2019 – October 2019",
+      title: "Computer Hardware Service Intern",
+      company: "Comtrade, Bielsko-Biała",
       description: "One-month internship involving computer hardware servicing, troubleshooting, component upgrades and providing technical support to customers.",
       technologies: ["Hardware", "IT Service", "Diagnostics"]
     },
     {
-      period: "2023",
-      title: "Business Apps Intern",
-      company: "TIM S.A.",
+      period: "August 2023 – September 2023",
+      title: "IT Intern",
+      company: "TIM S.A., Bielsko-Biała",
       description: "Two-month internship focused on building business applications using Power Apps. Process automation and integration with Microsoft services.",
       technologies: ["Power Apps", "Microsoft 365", "Power Automate"]
     },
     {
-      period: "2024",
-      title: "Software Developer Intern",
-      company: "Albus-IT",
+      period: "February 2024 – June 2024",
+      title: "Programming Intern",
+      company: "Albus IT, Bielsko-Biała",
       description: "Four-month internship supporting the implementation of the enova365 ERP system. Responsibilities included assisting with data migration, system configuration, module integration and testing business processes.",
       technologies: ["enova365", "ERP", "Data Migration", "System Integrations"]
+    },
+    {
+      period: "March 2026 – July 2026",
+      title: "Programming Intern",
+      company: "Ozy Automation, Bielsko-Biała",
     }
   ]
 },
@@ -118,42 +170,42 @@ experience: {
 education: {
   pl: [
     {
-      title: "Technik informatyk",
-      school: "Zespół Szkół Elektronicznych Elektrycznych i Mechanicznych w Bielsku-Białej im. Jędrzeja Śniadeckiego",
+      title: "Technik informatyk, EE.08 (systemy komputerowe i sieci), EE.09 (strony WWW i bazy danych)",
+      school: "Zespół Szkół Elektronicznych Elektrycznych i Mechanicznych w Bielsku-Białej im. Jędrzeja Śniadeckiego",
       website: "https://zseeim.edu.pl/",
-      period: "2019",
+      period: "2017 – 2021",
     },
     {
-      title: "Studia I Stopnia, kierunek: informatyka, specjalizacja: Programowanie gier i aplikacji mobilnych",
-      school: "Uniwersytet Ekonomiczny w Katowicach",
+      title: "Informatyka, studia licencjackie, specjalność: Tworzenie Gier i Aplikacji Mobilnych",
+      school: "Uniwersytet Ekonomiczny w Katowicach",
       website: "https://www.ue.katowice.pl/",
-      period: "2024",
+      period: "2021 – 2024",
     },
     {
-      title: "Studia II Stopnia, kierunek: informatyka, specjalizacja: Analiza danych",
-      school: "Uniwersytet Ekonomiczny w Katowicach",
+      title: "Informatyka, studia magisterskie, specjalność: Analiza Danych",
+      school: "Uniwersytet Ekonomiczny w Katowicach",
       website: "https://www.ue.katowice.pl/",
-      period: "w trakcie",
+      period: "2024 – 2026",
     }
   ],
   en: [
     {
-      title: "IT Technician",
+      title: "IT Technician, EE.08 (computer systems and networks), EE.09 (websites and databases)",
       school: "Zespół Szkół Elektronicznych Elektrycznych i Mechanicznych w Bielsku-Białej im. Jędrzeja Śniadeckiego",
       website: "https://zseeim.edu.pl/",
-      period: "2019",
+      period: "2017 – 2021",
     },
     {
-      title: "Bachelor of Computer Science, specialization: Game and Mobile App Programming",
+      title: "Computer Science, bachelor's degree, specialization: Game and Mobile App Development",
       school: "University of Economics in Katowice",
       website: "https://www.ue.katowice.pl/",
-      period: "2024",
+      period: "2021 – 2024",
     },
     {
-      title: "Master of Computer Science, specialization: Data Analysis",
+      title: "Computer Science, master's degree, specialization: Data Analysis",
       school: "University of Economics in Katowice",
       website: "https://www.ue.katowice.pl/",
-      period: "in progress",
+      period: "2024 – 2026",
     }
   ]
 },
@@ -163,14 +215,14 @@ education: {
     pl: <FeaturedProject[]>[
       {
         title: "Blog Najlepszy muzyczny adres",
-        description: "Blog muzyczny stworzony z wykorzystaniem Payload CMS.",
+        description: "Blog muzyczny stworzony z wykorzystaniem Payload CMS.",
         image: "blog.jpg",
         technologies: ["React", "Node.js", "TypeScript", "Payload CMS"],
         demoUrl: "https://payload-website-starter-one-rust.vercel.app/posts",
       },
       {
         title: "Retro Brick Breaker",
-        description: "Gra stworzona w Unity wzorująca się na klasycznych grach Arcade.",
+        description: "Gra stworzona w Unity wzorująca się na klasycznych grach Arcade.",
         image: "retro-brick-breaker.png",
         technologies: ["Unity", "C#"],
         demoUrl: "https://play.unity.com/api/v1/games/game/c479b58a-bbc7-447c-93bb-204a03f6cecc/build/latest/frame",
@@ -179,28 +231,28 @@ education: {
       },
       {
         title: "Arct",
-        description: "Narracyjna gra dokumentalna stworzona w Unreal Engine 5, skupiona na interaktywnej opowieści i immersji. Projekt bada połączenie narracji dokumentalnej z mechanikami gier.",
+        description: "Narracyjna gra dokumentalna stworzona w Unreal Engine 5, skupiona na interaktywnej opowieści i immersji. Projekt bada połączenie narracji dokumentalnej z mechanikami gier.",
         image: "arct.svg",
         technologies: ["Unreal Engine 5", "Blueprints", "C++"],
         slug: "Arct",
       },
       {
         title: "Skarbnik: Duch kopalni",
-        description: "Survival horror osadzony w polskiej kopalni, inspirowany słowiańską mitologią. Gra kładzie nacisk na atmosferę, narrację środowiskową i psychologiczny horror.",
+        description: "Survival horror osadzony w polskiej kopalni, inspirowany słowiańską mitologią. Gra kładzie nacisk na atmosferę, narrację środowiskową i psychologiczny horror.",
         image: "skarbnik.jpg",
         technologies: ["Unity", "C#"],
         slug: "skarbnik",
       },
       {
         title: "Impostor",
-        description: "Imprezowa gra mobilna stworzona w React Native, przeznaczona do wspólnej zabawy w grupie. Projekt skupia się na prostych zasadach, szybkiej rozgrywce i interakcji między graczami.",
+        description: "Imprezowa gra mobilna stworzona w React Native, przeznaczona do wspólnej zabawy w grupie. Projekt skupia się na prostych zasadach, szybkiej rozgrywce i interakcji między graczami.",
         image: "impostor.png",
         technologies: ["React Native", "JavaScript"],
         demoUrl: "https://github.com/misiakfilip/impostor-demo/releases/download/v1.0.0/impostor.apk",
       },
       {
         title: "recipE",
-        description: "Aplikacja mobilna do zapisywania i zarządzania przepisami kulinarnymi. Umożliwia organizację, edycję i szybki dostęp do własnej bazy przepisów.",
+        description: "Aplikacja mobilna do zapisywania i zarządzania przepisami kulinarnymi. Umożliwia organizację, edycję i szybki dostęp do własnej bazy przepisów.",
         image: "recipe.png",
         technologies: [".NET MAUI", "C#"],
         githubUrl: "https://github.com/misiakfilip/recipe",

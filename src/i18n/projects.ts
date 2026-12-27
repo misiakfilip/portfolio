@@ -84,32 +84,32 @@ export const projects: Record<ProjectSlug, Project> = {
       pl: {
         title: 'Arct',
         description:
-          'Narracyjna gra dokumentalna oparta na historycznej wyprawie statku Belgica (1897–1899), łącząca edukację, narrację i elementy survivalu.',
+          'Narracyjna gra dokumentalna oparta na historycznej wyprawie statku Belgica (1897–1899), łącząca edukację, narrację i elementy survivalu.',
         technologies: ['Unreal Engine', 'Blueprints', 'Narrative Design', 'Game Design'],
         about: [
-          'Projekt koncentruje się na wykorzystaniu medium gier wideo do przekazywania treści historycznych i edukacyjnych.',
-          'Gra opowiada o pierwszej w historii wyprawie antarktycznej, podczas której statek <strong>Belgica</strong> został uwięziony w lodach Morza Bellingshausena. Gracz wciela się w członków ekspedycji, uczestnicząc w codziennym życiu załogi, badaniach naukowych oraz walce o przetrwanie w ekstremalnych warunkach.',
-          'Projekt łączy elementy przygodowej gry narracyjnej, dokumentu historycznego oraz subtelne mechaniki survival horroru, które służą budowaniu napięcia i oddaniu psychologicznych aspektów izolacji.',
+          'Projekt koncentruje się na wykorzystaniu medium gier wideo do przekazywania treści historycznych i edukacyjnych.',
+          'Gra opowiada o pierwszej w historii wyprawie antarktycznej, podczas której statek <strong>Belgica</strong> został uwięziony w lodach Morza Bellingshausena. Gracz wciela się w członków ekspedycji, uczestnicząc w codziennym życiu załogi, badaniach naukowych oraz walce o przetrwanie w ekstremalnych warunkach.',
+          'Projekt łączy elementy przygodowej gry narracyjnej, dokumentu historycznego oraz subtelne mechaniki survival horroru, które służą budowaniu napięcia i oddaniu psychologicznych aspektów izolacji.',
         ],
         features: [
           'Narracyjna struktura oparta na autentycznych wydarzeniach historycznych',
-          'Interakcje dialogowe z historycznymi członkami ekspedycji',
+          'Interakcje dialogowe z historycznymi członkami ekspedycji',
           'Wykorzystanie oryginalnych zapisków dziennikowych jako elementu narracji',
-          'Segmenty edukacyjne dotyczące geografii, biologii i geologii',
-          'Eksploracja statku Belgica i otoczenia antarktycznego',
-          'Elementy survivalu budujące napięcie i poczucie zagrożenia',
-          'Silny nacisk na immersję i atmosferę',
-          'Projekt gry zgodny z założeniami gier poważnych (serious games)',
+          'Segmenty edukacyjne dotyczące geografii, biologii i geologii',
+          'Eksploracja statku Belgica i otoczenia antarktycznego',
+          'Elementy survivalu budujące napięcie i poczucie zagrożenia',
+          'Silny nacisk na immersję i atmosferę',
+          'Projekt gry zgodny z założeniami gier poważnych (serious games)',
         ],
         docs: [
           {
             heading: 'Architektura',
             paragraphs: [
-              'Projekt gry został opisany w głównym dokumencie koncepcyjnym (GDD), który obejmuje założenia narracyjne, mechaniczne oraz edukacyjne. Implementacja prototypu miała na celu weryfikację kluczowych założeń projektu.',
+              'Projekt gry został opisany w głównym dokumencie koncepcyjnym (GDD), który obejmuje założenia narracyjne, mechaniczne oraz edukacyjne. Implementacja prototypu miała na celu weryfikację kluczowych założeń projektu.',
             ],
             items: [
               '<strong>System narracji</strong> – dialogi, dzienniki, wydarzenia fabularne',
-              '<strong>System eksploracji</strong> – poruszanie się po statku i otoczeniu',
+              '<strong>System eksploracji</strong> – poruszanie się po statku i otoczeniu',
               '<strong>System postaci</strong> – historyczni członkowie wyprawy',
               '<strong>Elementy survivalowe</strong> – ograniczone zasoby, napięcie psychologiczne',
             ],
@@ -119,16 +119,16 @@ export const projects: Record<ProjectSlug, Project> = {
             items: [
               'Silnik gry: Unreal Engine',
               'Blueprints – logika prototypu',
-              'Narzędzia graficzne – photobashing i edycja materiałów źródłowych',
+              'Narzędzia graficzne – photobashing i edycja materiałów źródłowych',
               'Materiały historyczne jako baza narracyjna',
             ],
           },
         ],
         challenges: [
           {
-            heading: '1. Połączenie dokumentu i gry',
+            heading: '1. Połączenie dokumentu i gry',
             paragraphs: [
-              'Wyzwaniem było zachowanie równowagi pomiędzy wiernością historyczną a atrakcyjnością interaktywnej narracji. Rozwiązaniem było zastosowanie dialogów i dzienników jako głównego nośnika wiedzy.',
+              'Wyzwaniem było zachowanie równowagi pomiędzy wiernością historyczną a atrakcyjnością interaktywnej narracji. Rozwiązaniem było zastosowanie dialogów i dzienników jako głównego nośnika wiedzy.',
             ],
           },
           {
@@ -140,7 +140,7 @@ export const projects: Record<ProjectSlug, Project> = {
           {
             heading: '3. Ograniczenia prototypu',
             paragraphs: [
-              'Prototyp skupia się na kluczowych mechanikach narracyjnych i atmosferze, rezygnując z pełnej skali zawartości na rzecz czytelnej demonstracji koncepcji.',
+              'Prototyp skupia się na kluczowych mechanikach narracyjnych i atmosferze, rezygnując z pełnej skali zawartości na rzecz czytelnej demonstracji koncepcji.',
             ],
           },
         ],
@@ -246,7 +246,7 @@ export const projects: Record<ProjectSlug, Project> = {
       pl: {
         title: 'Retro Brick Breaker',
         description:
-          'Gra inspirowana klasycznymi grami Arcade typu brick breaker z nowoczesnymi mechanikami i efektami wizualnymi.',
+          'Gra inspirowana klasycznymi grami Arcade typu brick breaker z nowoczesnymi mechanikami i efektami wizualnymi.',
         technologies: ['Unity', 'C#', '.NET', 'Game Design'],
         about: [
           'Gra zawiera zaawansowane mechaniki rozgrywki, system power-upów, automatyczne generowanie poziomów oraz tablice najlepszych wyników.',
@@ -254,9 +254,9 @@ export const projects: Record<ProjectSlug, Project> = {
         features: [
           'System power-upów wpływających na rozgrywkę',
           'Dynamiczny system fizyki piłki',
-          'System highscore’ów z zapisem lokalnym',
-          'Efekty wizualne i dźwiękowe',
-          'Menu główne z ustawieniami',
+          'System highscore’ów z zapisem lokalnym',
+          'Efekty wizualne i dźwiękowe',
+          'Menu główne z ustawieniami',
         ],
         docs: [
           {
@@ -266,8 +266,8 @@ export const projects: Record<ProjectSlug, Project> = {
             ],
             items: [
               '<strong>Sesja</strong> - Singleton zarządzający stanem gry',
-              '<strong>LevelManager</strong> - System generowania i ładowania poziomów',
-              '<strong>PowerUp</strong> - Obsługa power-upów i efektów',
+              '<strong>LevelManager</strong> - System generowania i ładowania poziomów',
+              '<strong>PowerUp</strong> - Obsługa power-upów i efektów',
               '<strong>Pilka</strong> - Zaawansowana fizyka piłki',
               '<strong>Controller</strong> - System sterowania',
             ],
@@ -351,11 +351,11 @@ export const projects: Record<ProjectSlug, Project> = {
       pl: {
         title: 'Skarbnik – Gra Survival Horror',
         description:
-          'Narracyjna gra survival horror FPP osadzona w kopalni na Górnym Śląsku w okresie międzywojennym, inspirowana słowiańską mitologią.',
+          'Narracyjna gra survival horror FPP osadzona w kopalni na Górnym Śląsku w okresie międzywojennym, inspirowana słowiańską mitologią.',
         technologies: ['Unity', 'C#', 'HDRP', 'Game Design', 'Narrative Design'],
         about: [
-          '<strong>„Skarbnik”</strong> to autorska gra typu survival horror z perspektywy pierwszej osoby, tworzona w silniku Unity. Akcja rozgrywa się w zawalonej kopalni na terenie Górnego Śląska w okresie dwudziestolecia międzywojennego.',
-          'Gracz wciela się w Niklausa Pieruna – górnika, który po katastrofie górniczej zostaje uwięziony pod ziemią i musi odnaleźć drogę ucieczki, jednocześnie mierząc się z nadprzyrodzonym antagonistą – Skarbnikiem, duchem kopalni znanym ze słowiańskich wierzeń.',
+          '<strong>„Skarbnik”</strong> to autorska gra typu survival horror z perspektywy pierwszej osoby, tworzona w silniku Unity. Akcja rozgrywa się w zawalonej kopalni na terenie Górnego Śląska w okresie dwudziestolecia międzywojennego.',
+          'Gracz wciela się w Niklausa Pieruna – górnika, który po katastrofie górniczej zostaje uwięziony pod ziemią i musi odnaleźć drogę ucieczki, jednocześnie mierząc się z nadprzyrodzonym antagonistą – Skarbnikiem, duchem kopalni znanym ze słowiańskich wierzeń.',
           'Projekt skupia się na budowaniu napięcia poprzez światło, dźwięk, eksplorację oraz narrację środowiskową, zamiast bezpośredniej walki.',
         ],
         features: [
@@ -371,7 +371,7 @@ export const projects: Record<ProjectSlug, Project> = {
           {
             heading: 'Architektura projektu',
             paragraphs: [
-              'Projekt oparty jest na modularnej architekturze, z wyraźnym podziałem odpowiedzialności pomiędzy systemami rozgrywki, AI oraz narracji.',
+              'Projekt oparty jest na modularnej architekturze, z wyraźnym podziałem odpowiedzialności pomiędzy systemami rozgrywki, AI oraz narracji.',
             ],
           },
           {
@@ -379,7 +379,7 @@ export const projects: Record<ProjectSlug, Project> = {
             items: [
               '<strong>Unity 6.3 LTS</strong> – silnik gry',
               '<strong>C#</strong> – logika rozgrywki',
-              '<strong>HDRP</strong> – realistyczne oświetlenie i cienie',
+              '<strong>HDRP</strong> – realistyczne oświetlenie i cienie',
             ],
           },
         ],
@@ -389,12 +389,12 @@ export const projects: Record<ProjectSlug, Project> = {
             paragraphs: ['Rozwiązanie: oparcie rozgrywki na dźwięku, ograniczonym świetle oraz nieprzewidywalnym zachowaniu Skarbnika.'],
           },
           {
-            heading: '2. Nawigacja w kopalni',
-            paragraphs: ['Rozwiązanie: projekt labiryntowy z charakterystycznymi punktami orientacyjnymi i narracyjnym prowadzeniem gracza.'],
+            heading: '2. Nawigacja w kopalni',
+            paragraphs: ['Rozwiązanie: projekt labiryntowy z charakterystycznymi punktami orientacyjnymi i narracyjnym prowadzeniem gracza.'],
           },
           {
             heading: '3. Atmosfera historyczna',
-            paragraphs: ['Rozwiązanie: stylizacja lokacji, rekwizyty, język i dźwięki inspirowane realiami Górnego Śląska lat 20. XX wieku.'],
+            paragraphs: ['Rozwiązanie: stylizacja lokacji, rekwizyty, język i dźwięki inspirowane realiami Górnego Śląska lat 20. XX wieku.'],
           },
         ],
       },
