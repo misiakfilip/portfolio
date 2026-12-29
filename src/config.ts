@@ -41,34 +41,34 @@ export const config = {
   pinnedRepos: ["recipe", "impostor-demo"],
 
   // CV
-  cvUrl: "/downloads/Filip_Misiak_CV_ENG.pdf" as string | undefined,
+  cvUrl: "/downloads/Filip_Misiak_CV.pdf" as string | undefined,
 
   // Skills, grouped
   skills: {
     pl: [
       {
         group: 'Programowanie',
-        items: ['Python', 'TypeScript', 'C#', 'C++', 'PowerShell', 'Bash', 'Node.js', 'NestJS', 'FastAPI', 'REST', 'GraphQL', 'Next.js', 'React', 'Astro', 'TanStack', 'Tailwind CSS', 'Vendure', 'Meilisearch', 'HTML5', 'CSS3', '.NET', 'Unity', 'Unreal Engine'],
+        items: ['Python', 'TypeScript', 'SQL', 'C#', 'C++', 'PowerShell', 'Bash', 'Node.js', 'REST', 'GraphQL'],
       },
       {
         group: 'Bazy danych',
-        items: ['SQL', 'PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'SQLite', 'Redis', 'ChromaDB', 'Neo4j'],
+        items: ['PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'SQLite', 'Redis', 'ChromaDB', 'Neo4j'],
       },
       {
         group: 'DevOps',
-        items: ['Git', 'Docker', 'GitHub Actions (CI/CD)', 'Cloudflare (Workers, DNS)', 'nginx', 'Caddy', 'GlitchTip', 'Hatchet'],
+        items: ['Git', 'Docker', 'CI/CD', 'Cloudflare', 'Caddy', 'GlitchTip', 'Hatchet'],
       },
       {
         group: 'Administracja',
-        items: ['Windows Server', 'Active Directory', 'Linux', 'Microsoft 365', 'SharePoint', 'ERPNext', 'Hyper-V', 'VMware', 'VirtualBox'],
+        items: ['Windows Server', 'Active Directory', 'Linux', 'Proxmox', 'Hyper-V', 'VMware', 'M365', 'ERPNext', 'SAP'],
       },
       {
-        group: 'Sieci i bezpieczeństwo',
-        items: ['TCP/IP', 'DNS', 'DHCP', 'VLAN', 'VPN', 'Wi-Fi', 'Konfiguracja routerów i przełączników', 'Firewall', 'SSH', 'Certyfikaty SSL/TLS', 'Szyfrowane kopie zapasowe'],
+        group: 'Sieć',
+        items: ['TCP/IP', 'DNS', 'DHCP', 'VLAN', 'VPN', 'MikroTik', 'Firewall', 'SSH', 'SSL/TLS'],
       },
       {
         group: 'Sprzęt i wsparcie',
-        items: ['Diagnostyka', 'Naprawa', 'Składanie i modernizacja komputerów', 'Instalacja systemów', 'Helpdesk', 'Zdalna pomoc (TeamViewer)'],
+        items: ['Diagnostyka i naprawa komputerów', 'Instalacja systemów', 'Helpdesk', 'TeamViewer'],
       },
       {
         group: 'Języki obce',
@@ -78,27 +78,27 @@ export const config = {
     en: [
       {
         group: 'Programming',
-        items: ['Python', 'TypeScript', 'C#', 'C++', 'PowerShell', 'Bash', 'Node.js', 'NestJS', 'FastAPI', 'REST', 'GraphQL', 'Next.js', 'React', 'Astro', 'TanStack', 'Tailwind CSS', 'Vendure', 'Meilisearch', 'HTML5', 'CSS3', '.NET', 'Unity', 'Unreal Engine'],
+        items: ['Python', 'TypeScript', 'SQL', 'C#', 'C++', 'PowerShell', 'Bash', 'Node.js', 'REST', 'GraphQL'],
       },
       {
         group: 'Databases',
-        items: ['SQL', 'PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'SQLite', 'Redis', 'ChromaDB', 'Neo4j'],
+        items: ['PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'SQLite', 'Redis', 'ChromaDB', 'Neo4j'],
       },
       {
         group: 'DevOps',
-        items: ['Git', 'Docker', 'GitHub Actions (CI/CD)', 'Cloudflare (Workers, DNS)', 'nginx', 'Caddy', 'GlitchTip', 'Hatchet'],
+        items: ['Git', 'Docker', 'CI/CD', 'Cloudflare', 'Caddy', 'GlitchTip', 'Hatchet'],
       },
       {
         group: 'Administration',
-        items: ['Windows Server', 'Active Directory', 'Linux', 'Microsoft 365', 'SharePoint', 'ERPNext', 'Hyper-V', 'VMware', 'VirtualBox'],
+        items: ['Windows Server', 'Active Directory', 'Linux', 'Proxmox', 'Hyper-V', 'VMware', 'M365', 'ERPNext', 'SAP'],
       },
       {
-        group: 'Networking and security',
-        items: ['TCP/IP', 'DNS', 'DHCP', 'VLAN', 'VPN', 'Wi-Fi', 'Router and switch configuration', 'Firewall', 'SSH', 'SSL/TLS certificates', 'Encrypted backups'],
+        group: 'Networking',
+        items: ['TCP/IP', 'DNS', 'DHCP', 'VLAN', 'VPN', 'MikroTik', 'Firewall', 'SSH', 'SSL/TLS'],
       },
       {
         group: 'Hardware and support',
-        items: ['Diagnostics', 'Repair', 'PC assembly and upgrades', 'OS installation', 'Helpdesk', 'Remote support (TeamViewer)'],
+        items: ['Computer diagnostics and repair', 'OS installation', 'Helpdesk', 'TeamViewer'],
       },
       {
         group: 'Languages',
@@ -112,29 +112,31 @@ experience: {
   pl: [
     {
       period: "Wrzesień 2019 – Październik 2019",
-      title: "Praktykant serwisu sprzętu komputerowego",
+      title: "Praktykant – serwis sprzętu komputerowego",
       company: "Comtrade, Bielsko-Biała",
-      description: "Miesięczna praktyka jako serwisant sprzętu komputerowego. Diagnozowanie usterek, modernizacja podzespołów oraz wsparcie techniczne dla klientów.",
-      technologies: ["Hardware", "Serwis IT", "Diagnostyka"]
+      description: "Naprawa, czyszczenie i konserwacja sprzętu komputerowego.",
+      technologies: ["Naprawa", "Konserwacja sprzętu"]
     },
     {
       period: "Sierpień 2023 – Wrzesień 2023",
-      title: "Informatyk praktykant",
+      title: "Praktykant – informatyk",
       company: "TIM S.A., Bielsko-Biała",
-      description: "Dwumiesięczne praktyki polegające na budowaniu aplikacji biznesowych z wykorzystaniem Power Apps. Automatyzacja procesów i integracja z usługami Microsoft.",
-      technologies: ["Power Apps", "Microsoft 365", "Power Automate"]
+      description: "Pomoc w obsłudze środowiska Microsoft 365. Wsparcie techniczne użytkowników i inwentaryzacja sprzętu.",
+      technologies: ["Microsoft 365", "SharePoint", "Power Automate", "Power Apps"]
     },
     {
       period: "Luty 2024 – Czerwiec 2024",
-      title: "Programista praktykant",
+      title: "Praktykant – informatyk",
       company: "Albus IT, Bielsko-Biała",
-      description: "Czteromiesięczna praktyka przy wdrożeniach systemu ERP (enova365): pomoc przy migracji danych, konfiguracji systemu, integracji modułów oraz testowaniu procesów biznesowych.",
-      technologies: ["enova365", "ERP", "Migracja danych", "Integracje systemowe"]
+      description: "Wsparcie techniczne użytkowników końcowych. Utrzymanie stanowisk i środowisk roboczych.",
+      technologies: ["Wsparcie techniczne", "Utrzymanie stanowisk"]
     },
     {
       period: "Marzec 2026 – Lipiec 2026",
-      title: "Programista praktykant",
+      title: "Praktykant – programista",
       company: "Ozy Automation, Bielsko-Biała",
+      description: "Aplikacja we Flutterze na tablety do sterowania maszyną PLC przez FastAPI. Budowa strony wizytówkowej firmy w Astro.",
+      technologies: ["Flutter", "FastAPI", "PLC", "Astro"]
     }
   ],
   en: [
@@ -142,27 +144,29 @@ experience: {
       period: "September 2019 – October 2019",
       title: "Computer Hardware Service Intern",
       company: "Comtrade, Bielsko-Biała",
-      description: "One-month internship involving computer hardware servicing, troubleshooting, component upgrades and providing technical support to customers.",
-      technologies: ["Hardware", "IT Service", "Diagnostics"]
+      description: "Repair, cleaning and maintenance of computer hardware.",
+      technologies: ["Repair", "Hardware maintenance"]
     },
     {
       period: "August 2023 – September 2023",
       title: "IT Intern",
       company: "TIM S.A., Bielsko-Biała",
-      description: "Two-month internship focused on building business applications using Power Apps. Process automation and integration with Microsoft services.",
-      technologies: ["Power Apps", "Microsoft 365", "Power Automate"]
+      description: "Helped run the Microsoft 365 environment. Technical support for users and hardware inventory.",
+      technologies: ["Microsoft 365", "SharePoint", "Power Automate", "Power Apps"]
     },
     {
       period: "February 2024 – June 2024",
-      title: "Programming Intern",
+      title: "IT Intern",
       company: "Albus IT, Bielsko-Biała",
-      description: "Four-month internship supporting the implementation of the enova365 ERP system. Responsibilities included assisting with data migration, system configuration, module integration and testing business processes.",
-      technologies: ["enova365", "ERP", "Data Migration", "System Integrations"]
+      description: "Technical support for end users. Maintenance of workstations and working environments.",
+      technologies: ["Technical support", "Workstation maintenance"]
     },
     {
       period: "March 2026 – July 2026",
       title: "Programming Intern",
       company: "Ozy Automation, Bielsko-Biała",
+      description: "A Flutter tablet app that controls a PLC machine through FastAPI. Built the company website in Astro.",
+      technologies: ["Flutter", "FastAPI", "PLC", "Astro"]
     }
   ]
 },
@@ -214,6 +218,11 @@ education: {
   featuredProjects: {
     pl: <FeaturedProject[]>[
       {
+        title: "Arkto",
+        description: "Platforma e-commerce (backend Vendure z autorskimi wtyczkami) zintegrowana z ERPNext przez Hatchet. CI/CD w GitHub Actions, monitoring błędów i szyfrowane kopie zapasowe.",
+        technologies: ["TypeScript", "Python", "Vendure", "GraphQL", "React", "PostgreSQL", "Hatchet", "ERPNext", "Docker"],
+      },
+      {
         title: "Blog Najlepszy muzyczny adres",
         description: "Blog muzyczny stworzony z wykorzystaniem Payload CMS.",
         image: "blog.jpg",
@@ -230,10 +239,10 @@ education: {
         slug: "brick-breaker",
       },
       {
-        title: "Arct",
-        description: "Narracyjna gra dokumentalna stworzona w Unreal Engine 5, skupiona na interaktywnej opowieści i immersji. Projekt bada połączenie narracji dokumentalnej z mechanikami gier.",
+        title: "Arct & SentientNPC",
+        description: "Gra dokumentalna z dialogami opartymi na AI: wtyczka C++ do Unreal Engine 5 i middleware FastAPI (Llama 3), pamięć postaci w ChromaDB i Neo4j.",
         image: "arct.svg",
-        technologies: ["Unreal Engine 5", "Blueprints", "C++"],
+        technologies: ["Unreal Engine 5", "C++", "Python", "FastAPI", "LLM", "RAG", "Neo4j", "Docker"],
         slug: "Arct",
       },
       {
@@ -261,6 +270,11 @@ education: {
     ],
     en: <FeaturedProject[]>[
       {
+        title: "Arkto",
+        description: "An e-commerce platform (Vendure backend with custom plugins) integrated with ERPNext through Hatchet. CI/CD in GitHub Actions, error monitoring and encrypted backups.",
+        technologies: ["TypeScript", "Python", "Vendure", "GraphQL", "React", "PostgreSQL", "Hatchet", "ERPNext", "Docker"],
+      },
+      {
         title: "Music Blog",
         description: "A music blog created using Payload CMS.",
         image: "blog.jpg",
@@ -276,10 +290,10 @@ education: {
         slug: "brick-breaker",
       },
       {
-        title: "Arct",
-        description: "A narrative documentary game developed in Unreal Engine 5, focused on interactive storytelling and immersion. The project explores documentary-driven game design.",
+        title: "Arct & SentientNPC",
+        description: "A documentary game with AI-driven dialogue: a C++ plugin for Unreal Engine 5 and FastAPI middleware (Llama 3), character memory in ChromaDB and Neo4j.",
         image: "arct.svg",
-        technologies: ["Unreal Engine 5", "Blueprints", "C++"],
+        technologies: ["Unreal Engine 5", "C++", "Python", "FastAPI", "LLM", "RAG", "Neo4j", "Docker"],
         slug: "Arct",
       },
       {

@@ -50,7 +50,6 @@ const education = config.education[lang].map((e) => ({
   <section aria-labelledby="tech-title" class="section-solid py-16">
     <div class={container}>
       <h2 id="tech-title" class={sectionTitle}>{t.tech.title}</h2>
-      <p class="text-lg text-muted mb-8">{t.tech.subtitle}</p>
       <dl>
         {config.skills[lang].map(({ group, items }) => (
           <div class="grid gap-x-8 gap-y-2 md:grid-cols-[14rem_1fr] border-t border-line py-4">
@@ -66,15 +65,14 @@ const education = config.education[lang].map((e) => ({
     </div>
   </section>
 
-  <Timeline id="about" title={t.about.title} subtitle={t.about.subtitle} items={experience} />
-  <Timeline solid id="education" title={t.education.title} subtitle={t.education.subtitle} items={education} />
+  <Timeline id="about" title={t.about.title} items={experience} />
+  <Timeline solid id="education" title={t.education.title} items={education} />
 
   <FeaturedProjects lang={lang} projects={config.featuredProjects[lang]} />
 
   <section id="repos" class="section-solid py-16 scroll-mt-16">
     <div class={container}>
       <h2 class={sectionTitle}>{t.repos.title}</h2>
-      <p class="text-lg text-muted mb-8">{t.repos.subtitle}</p>
       <GitHubRepos client:visible username={config.username} pinned={config.pinnedRepos} lang={lang} labels={t.repos} />
       <noscript>
         <p class="text-body">

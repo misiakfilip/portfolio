@@ -6,7 +6,7 @@ Rules are in [`ANTI_SLOP.md`](../ANTI_SLOP.md). This file records what the site 
 
 - Tokens: `src/styles/global.css`. Shared control and container classes: `src/utils/ui.ts`.
 - Home page: `src/components/HomePage.astro`. Project pages: `src/components/ProjectPage.astro`, `src/components/project/`, `src/layouts/ProjectLayout.astro`.
-- Cards (all clickable): featured projects, repositories, the links on project pages. Everything else is divided by headings, lists and 1 px lines.
+- Cards (all clickable, except a featured project with no public link): featured projects, repositories, the links on project pages. Everything else is divided by headings, lists and 1 px lines.
 - Type: Tailwind's default sans stack and type scale. Chosen because it downloads nothing, causes no layout shift and covers Polish diacritics.
 
 ## Open findings

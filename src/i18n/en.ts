@@ -13,7 +13,7 @@ export const en: Dictionary = {
   nav: {
     label: 'Main navigation',
     home: 'Home',
-    about: 'About',
+    about: 'Experience',
     education: 'Education',
     projects: 'Projects',
     contact: 'Contact',
@@ -31,19 +31,15 @@ export const en: Dictionary = {
   },
   tech: {
     title: 'Technologies and skills',
-    subtitle: 'Languages and tools I use',
   },
   about: {
-    title: 'About me and experience',
-    subtitle: 'My journey in the world of programming',
+    title: 'Professional experience',
   },
   education: {
     title: 'Education',
-    subtitle: 'My educational journey',
   },
   featured: {
     title: 'Featured Projects',
-    subtitle: "Selected projects I've worked on",
     previewAlt: 'Project preview: {title}',
     learnMore: 'View project',
     demo: 'Demo',
@@ -51,7 +47,6 @@ export const en: Dictionary = {
   },
   repos: {
     title: 'GitHub Repositories',
-    subtitle: 'Data fetched live from the GitHub API',
     pinnedTitle: 'Selected repositories',
     allTitle: 'Other repositories',
     search: 'Search projects...',
@@ -79,7 +74,6 @@ export const en: Dictionary = {
   },
   contact: {
     title: 'Get In Touch',
-    subtitle: 'Want to talk about a project? Send me a message!',
     sendEmail: 'Send Email',
   },
   footer: {

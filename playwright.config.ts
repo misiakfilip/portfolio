@@ -7,7 +7,7 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: true,
   retries: 0,
-  workers: process.env.CI ? 2 : '75%',
+  workers: process.env.CI ? '100%' : '75%',
   reporter: [
     ['list'],
     ['json', { outputFile: 'test-results/raporty/data/playwright-results.json' }],

@@ -8,4 +8,4 @@ export const iconButton =
   'inline-flex items-center justify-center size-11 rounded-(--radius-control) text-body hover:text-accent transition-[color,border-color]';
 /** Page column: every section shares the header's left edge. */
 export const container = 'max-w-7xl mx-auto px-4 sm:px-6';
-export const sectionTitle = 'text-3xl md:text-4xl font-bold text-fg mb-2';
+export const sectionTitle = 'text-3xl md:text-4xl font-bold text-fg mb-8';

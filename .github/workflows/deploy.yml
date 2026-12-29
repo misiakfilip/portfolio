@@ -27,6 +27,7 @@ concurrency:
   group: ${{ github.event_name == 'push' && 'pages' || format('ci-{0}', github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Jeden build, potem testy rownolegle: e2e w 4 shardach, Lighthouse po jednej parze stron PL/EN.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,6 +35,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Node 22: Astro 7 wymaga >= 22.23.4; @lhci/cli i lighthouse 13 >= 22.19
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -43,17 +45,51 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Zoptymalizowane obrazy z poprzednich buildow (astro:assets)
+      - name: Cache Astro assets
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-assets-${{ hashFiles('package-lock.json', 'src/assets/**') }}
+          restore-keys: astro-assets-
+
       - name: Build
         run: npm run build
 
-      - name: Upload artifact
+      - name: Type check (astro check)
+        run: npx astro check
+
+      - name: Check base path in dist
+        run: npm run test:dist
+
+      - name: Check image budget
+        run: npm run test:images
+
+      - name: Upload build for tests
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
-  test:
+      # Informacyjnie: po migracji do Astro 7 zostaja tylko zaleznosci dev (lhci/lighthouse)
+      - name: npm audit (informational)
+        continue-on-error: true
+        run: npm audit --audit-level=critical --omit=dev
+
+  e2e:
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     env:
       CI: 'true'
       FULL: ${{ inputs.full && '1' || '' }}
@@ -71,57 +107,81 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
-        run: npm run build
-
-      - name: Type check (astro check)
-        run: npx astro check
-
-      - name: Check base path in dist
-        run: npm run test:dist
-
-      - name: Check image budget
-        run: npm run test:images
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
 
       - name: Cache Playwright browsers
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-${{ runner.os }}-${{ inputs.full && 'full' || 'shell' }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps ${{ inputs.full && 'chromium firefox webkit' || 'chromium' }}
+        run: npx playwright install --with-deps ${{ inputs.full && 'chromium firefox webkit' || '--only-shell chromium' }}
 
       - name: Playwright (e2e, a11y)
-        run: npm run test:e2e
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/4
 
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
           if-no-files-found: ignore
           retention-days: 7
 
+  lighthouse:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: home, path: '' }
+          - { name: arct, path: 'projects/Arct/' }
+          - { name: brick-breaker, path: 'projects/brick-breaker/' }
+          - { name: skarbnik, path: 'projects/skarbnik/' }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Node 22: Astro 7 wymaga >= 22.23.4; @lhci/cli i lighthouse 13 >= 22.19
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
       - name: Lighthouse CI
-        run: npm run test:lhci
+        run: >
+          npm run test:lhci --
+          --collect.url=http://localhost:4399/portfolio/${{ matrix.path }}
+          --collect.url=http://localhost:4399/portfolio/en/${{ matrix.path }}
 
       - name: Upload Lighthouse reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: lighthouse-reports
+          name: lighthouse-reports-${{ matrix.name }}
           path: test-results/raporty/lhci/
           if-no-files-found: ignore
           retention-days: 7
-
-      # Informacyjnie: po migracji do Astro 7 zostaja tylko zaleznosci dev (lhci/lighthouse)
-      - name: npm audit (informational)
-        continue-on-error: true
-        run: npm audit --audit-level=critical --omit=dev
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -129,7 +189,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: [build, test]
+    needs: [build, e2e, lighthouse]
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

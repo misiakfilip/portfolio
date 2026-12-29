@@ -16,19 +16,17 @@ interface TimelineItem {
 interface Props {
   id: string;
   title: string;
-  subtitle: string;
   items: TimelineItem[];
   /** Solid background instead of the page background. */
   solid?: boolean;
 }
 
-const { id, title, subtitle, items, solid = false } = Astro.props;
+const { id, title, items, solid = false } = Astro.props;
 ---
 
 <section id={id} class:list={['py-16 scroll-mt-16', solid && 'section-solid']}>
   <div class={container}>
     <h2 class={sectionTitle}>{title}</h2>
-    <p class="text-lg text-muted mb-8">{subtitle}</p>
 
     <ol class="list-none">
       {items.map((item) => (

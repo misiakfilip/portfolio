@@ -40,7 +40,7 @@ Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna
 
 ## CI (`.github/workflows/deploy.yml`)
 - Triggery: `push` na `main` (testy + deploy), `pull_request` (build + testy, bez deployu), `workflow_dispatch` z opcją `full` (FULL=1: Firefox, WebKit, iPhone).
-- Job `test`: build, `astro check`, `test:dist`, `test:images`, Playwright (chromium + mobile-chrome; raport `playwright-report` jako artefakt przy porażce), `test:lhci`, `npm audit --audit-level=critical --omit=dev` (informacyjnie, `continue-on-error` do migracji na Astro 7). `deploy` wymaga `build` i `test`, działa tylko dla push na `main`.
+- Job `build`: build (cache `node_modules/.astro`), `astro check`, `test:dist`, `test:images`, `npm audit` (informacyjnie); `dist` jako artefakt. Na nim równolegle: `e2e` (Playwright chromium + mobile-chrome, 4 shardy) i `lighthouse` (4 joby po parze stron PL/EN, adresy przez `--collect.url`). `deploy` wymaga `build`, `e2e` i `lighthouse`, działa tylko dla push na `main`. Nowa podstrona: dopisz ją w `lighthouserc.json` i w macierzy `lighthouse`.
 
 ## Konwencje
 - Zasady wyglądu: `ANTI_SLOP.md`, stan i decyzje: `docs/DESIGN.md`. Wspólne klasy przycisków i kontenera: `src/utils/ui.ts`.
