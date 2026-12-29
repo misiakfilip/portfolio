@@ -36,7 +36,7 @@ Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna
 - `npm run preview` – podgląd buildu
 - `npx astro check` – typy (0 errors / 0 warnings / 0 hints), `npm run test:images` – budżet rozmiaru obrazów w `dist/`, `npm run test:dist` – skan `dist/**/*.html` pod kątem prefiksu `/portfolio/`.
 
-- `npm run test:lhci` – Lighthouse CI (`lighthouserc.json`, 8 stron x 1 przebieg, mobile; asercje: 4 kategorie >= 0.95, CLS <= 0.1, LCP <= 2500, TBT <= 200, brak błędów konsoli, skrypty <= 50 kB, obrazy <= 250 kB na stronę; ok. 1,5 min lokalnie).
+- `npm run test:lhci` – Lighthouse CI (`lighthouserc.json`, 8 stron x 3 przebiegi, mobile; asercje: 4 kategorie >= 0.95, CLS <= 0.1, LCP <= 2500, TBT <= 200, brak błędów konsoli, skrypty <= 50 kB, obrazy <= 250 kB na stronę; ok. 4,5 min lokalnie).
 
 ## CI (`.github/workflows/deploy.yml`)
 - Triggery: `push` na `main` (testy + deploy), `pull_request` (build + testy, bez deployu), `workflow_dispatch` z opcją `full` (FULL=1: Firefox, WebKit, iPhone).
