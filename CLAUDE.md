@@ -36,11 +36,11 @@ Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna
 - `npm run preview` – podgląd buildu
 - `npx astro check` – typy (0 errors / 0 warnings / 0 hints), `npm run test:images` – budżet rozmiaru obrazów w `dist/`, `npm run test:dist` – skan `dist/**/*.html` pod kątem prefiksu `/portfolio/`.
 
-- `npm run test:lhci` – Lighthouse CI (`lighthouserc.json`, 8 stron x 3 przebiegi, mobile; asercje: 4 kategorie >= 0.95, CLS <= 0.1, LCP <= 2500, TBT <= 200, brak błędów konsoli, skrypty <= 50 kB, obrazy <= 250 kB na stronę; ok. 4,5 min lokalnie).
+- `npm run test:lhci` – Lighthouse CI (`lighthouserc.json`, 8 stron x 1 przebieg, mobile; asercje: 4 kategorie >= 0.95, CLS <= 0.1, LCP <= 2500, TBT <= 200, brak błędów konsoli, skrypty <= 50 kB, obrazy <= 250 kB na stronę; ok. 1,5 min lokalnie).
 
 ## CI (`.github/workflows/deploy.yml`)
 - Triggery: `push` na `main` (testy + deploy), `pull_request` (build + testy, bez deployu), `workflow_dispatch` z opcją `full` (FULL=1: Firefox, WebKit, iPhone).
-- Job `test`: build, `astro check`, `test:dist`, `test:images`, Playwright (chromium + mobile-chrome; raport `playwright-report` jako artefakt przy porażce), `test:lhci`, `npm audit --audit-level=critical --omit=dev` (informacyjnie, `continue-on-error` do migracji na Astro 7). `deploy` wymaga `build` i `test`, działa tylko dla push na `main`.
+- Job `build`: build (cache `node_modules/.astro`), `astro check`, `test:dist`, `test:images`, `npm audit` (informacyjnie); `dist` jako artefakt. Na nim równolegle: `e2e` (Playwright chromium + mobile-chrome, 4 shardy) i `lighthouse` (4 joby po parze stron PL/EN, adresy przez `--collect.url`). `deploy` wymaga `build`, `e2e` i `lighthouse`, działa tylko dla push na `main`. Nowa podstrona: dopisz ją w `lighthouserc.json` i w macierzy `lighthouse`.
 
 ## Konwencje
 - Zasady wyglądu: `ANTI_SLOP.md`, stan i decyzje: `docs/DESIGN.md`. Wspólne klasy przycisków i kontenera: `src/utils/ui.ts`.

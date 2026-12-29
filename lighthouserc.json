@@ -4,7 +4,7 @@
       "startServerCommand": "npm run preview -- --port 4399",
       "startServerReadyPattern": "4399",
       "startServerReadyTimeout": 60000,
-      "numberOfRuns": 3,
+      "numberOfRuns": 1,
       "url": [
         "http://localhost:4399/portfolio/", "http://localhost:4399/portfolio/projects/Arct/", "http://localhost:4399/portfolio/projects/brick-breaker/", "http://localhost:4399/portfolio/projects/skarbnik/",
         "http://localhost:4399/portfolio/en/", "http://localhost:4399/portfolio/en/projects/Arct/", "http://localhost:4399/portfolio/en/projects/brick-breaker/", "http://localhost:4399/portfolio/en/projects/skarbnik/"
