@@ -55,7 +55,7 @@ test('menu mobilne: klik w pozycje przewija i zamyka menu', async ({ page, viewp
   test.skip(!isMobile(viewport!.width), 'tylko mobile');
   await page.goto('');
   await page.locator('nav summary').click();
-  await page.locator('#mobile-menu').getByRole('link', { name: /O mnie|About/ }).click();
+  await page.locator('#mobile-menu').getByRole('link', { name: /Doświadczenie|Experience/ }).click();
   await page.waitForTimeout(1500);
   const top = await page.locator('#about').evaluate(e => Math.round(e.getBoundingClientRect().top));
   expect(Math.abs(top)).toBeLessThan(150);

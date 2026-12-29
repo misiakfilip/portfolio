@@ -12,7 +12,7 @@ export const pl = {
   nav: {
     label: 'Główna nawigacja',
     home: 'Start',
-    about: 'O mnie',
+    about: 'Doświadczenie',
     education: 'Wykształcenie',
     projects: 'Projekty',
     contact: 'Kontakt',
@@ -30,19 +30,15 @@ export const pl = {
   },
   tech: {
     title: 'Technologie i umiejętności',
-    subtitle: 'Języki i narzędzia, których używam',
   },
   about: {
-    title: 'O mnie i doświadczenie',
-    subtitle: 'Moja droga w świecie programowania',
+    title: 'Doświadczenie zawodowe',
   },
   education: {
     title: 'Wykształcenie',
-    subtitle: 'Moja droga edukacyjna',
   },
   featured: {
     title: 'Wyróżnione projekty',
-    subtitle: 'Wybrane projekty, nad którymi pracowałem',
     previewAlt: 'Podgląd projektu: {title}',
     learnMore: 'Zobacz projekt',
     demo: 'Demo',
@@ -50,7 +46,6 @@ export const pl = {
   },
   repos: {
     title: 'Repozytoria GitHub',
-    subtitle: 'Dane pobierane na żywo z GitHub API',
     pinnedTitle: 'Wybrane repozytoria',
     allTitle: 'Pozostałe repozytoria',
     search: 'Szukaj projektów...',
@@ -78,7 +73,6 @@ export const pl = {
   },
   contact: {
     title: 'Skontaktuj się ze mną',
-    subtitle: 'Chcesz porozmawiać o projekcie? Wyślij mi wiadomość!',
     sendEmail: 'Wyślij e-mail',
   },
   footer: {

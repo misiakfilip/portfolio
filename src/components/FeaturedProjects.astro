@@ -14,14 +14,18 @@ const { lang, projects } = Astro.props;
 const t = useTranslations(lang).featured;
 
 // Each card is one link: the project subpage if there is one, otherwise the demo or the repository.
+// A project with none of these (private code) is a plain card.
 const cards = projects.map((project) => {
   const link = project.slug
     ? { href: localizedPath(lang, `/projects/${project.slug}`), label: t.learnMore, external: false }
     : project.demoUrl
       ? { href: project.demoUrl, label: t.demo, external: true }
-      : { href: project.githubUrl!, label: t.github, external: true };
+      : project.githubUrl
+        ? { href: project.githubUrl, label: t.github, external: true }
+        : undefined;
+  const Card = link ? 'a' : 'div';
   const image = project.image ? getProjectImage(project.image) : undefined;
-  return { project, link, image };
+  return { project, link, image, Card };
 });
 ---
 
@@ -29,16 +33,17 @@ const cards = projects.map((project) => {
   <section id="projects" class="py-16 scroll-mt-16">
     <div class={container}>
       <h2 class={sectionTitle}>{t.title}</h2>
-      <p class="text-lg text-muted mb-8">{t.subtitle}</p>
 
       <ul class="grid md:grid-cols-2 gap-6 list-none">
-        {cards.map(({ project, link, image }) => (
+        {cards.map(({ project, link, image, Card }) => (
           <li>
-            <a
-              href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noopener noreferrer' : undefined}
-              class="flex h-full flex-col bg-card border border-line hover:border-accent-2 transition-[border-color]"
+            <Card
+              {...(link && {
+                href: link.href,
+                target: link.external ? '_blank' : undefined,
+                rel: link.external ? 'noopener noreferrer' : undefined,
+              })}
+              class:list={['flex h-full flex-col bg-card border border-line', link && 'hover:border-accent-2 transition-[border-color]']}
             >
               {image && (
                 <div class="aspect-video overflow-hidden border-b border-line">
@@ -71,9 +76,9 @@ const cards = projects.map((project) => {
                 <h3 class="text-2xl font-bold text-fg mb-3">{project.title}</h3>
                 <p class="text-body mb-4 leading-relaxed">{project.description}</p>
                 <p class="text-muted mb-4">{project.technologies.join(', ')}</p>
-                <p class="mt-auto font-semibold text-accent">{link.label}</p>
+                {link && <p class="mt-auto font-semibold text-accent">{link.label}</p>}
               </div>
-            </a>
+            </Card>
           </li>
         ))}
       </ul>

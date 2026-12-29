@@ -85,7 +85,7 @@ export const projects: Record<ProjectSlug, Project> = {
         title: 'Arct',
         description:
           'Narracyjna gra dokumentalna oparta na historycznej wyprawie statku Belgica (1897–1899), łącząca edukację, narrację i elementy survivalu.',
-        technologies: ['Unreal Engine', 'Blueprints', 'Narrative Design', 'Game Design'],
+        technologies: ['Unreal Engine 5', 'C++', 'Python', 'FastAPI', 'LLM', 'RAG', 'Neo4j', 'Docker'],
         about: [
           'Projekt koncentruje się na wykorzystaniu medium gier wideo do przekazywania treści historycznych i edukacyjnych.',
           'Gra opowiada o pierwszej w historii wyprawie antarktycznej, podczas której statek <strong>Belgica</strong> został uwięziony w lodach Morza Bellingshausena. Gracz wciela się w członków ekspedycji, uczestnicząc w codziennym życiu załogi, badaniach naukowych oraz walce o przetrwanie w ekstremalnych warunkach.',
@@ -94,6 +94,7 @@ export const projects: Record<ProjectSlug, Project> = {
         features: [
           'Narracyjna struktura oparta na autentycznych wydarzeniach historycznych',
           'Interakcje dialogowe z historycznymi członkami ekspedycji',
+          'Dialogi oparte na AI (SentientNPC) z głosem i mimiką postaci',
           'Wykorzystanie oryginalnych zapisków dziennikowych jako elementu narracji',
           'Segmenty edukacyjne dotyczące geografii, biologii i geologii',
           'Eksploracja statku Belgica i otoczenia antarktycznego',
@@ -119,6 +120,10 @@ export const projects: Record<ProjectSlug, Project> = {
             items: [
               'Silnik gry: Unreal Engine',
               'Blueprints – logika prototypu',
+              'Wtyczka C++ do UE5 i middleware FastAPI (Llama 3) – dialogi AI',
+              'ElevenLabs i MetaHuman – głos i mimika postaci',
+              'ChromaDB (RAG) i graf Neo4j – pamięć postaci',
+              'Docker',
               'Narzędzia graficzne – photobashing i edycja materiałów źródłowych',
               'Materiały historyczne jako baza narracyjna',
             ],
@@ -149,7 +154,7 @@ export const projects: Record<ProjectSlug, Project> = {
         title: 'Arct',
         description:
           'A narrative documentary game based on the historic voyage of the ship Belgica (1897–1899), combining education, storytelling and survival elements.',
-        technologies: ['Unreal Engine', 'Blueprints', 'Narrative Design', 'Game Design'],
+        technologies: ['Unreal Engine 5', 'C++', 'Python', 'FastAPI', 'LLM', 'RAG', 'Neo4j', 'Docker'],
         about: [
           'The project explores how the video game medium can convey historical and educational content.',
           'The game tells the story of the first Antarctic expedition in history, during which the ship <strong>Belgica</strong> became trapped in the ice of the Bellingshausen Sea. The player takes the role of expedition members, taking part in the crew’s daily life, scientific work and the struggle to survive in extreme conditions.',
@@ -158,6 +163,7 @@ export const projects: Record<ProjectSlug, Project> = {
         features: [
           'Narrative structure based on authentic historical events',
           'Dialogue interactions with the real members of the expedition',
+          'AI-driven dialogue (SentientNPC) with character voice and facial animation',
           'Original diary entries used as part of the narration',
           'Educational segments on geography, biology and geology',
           'Exploration of the Belgica and the Antarctic surroundings',
@@ -183,6 +189,10 @@ export const projects: Record<ProjectSlug, Project> = {
             items: [
               'Game engine: Unreal Engine',
               'Blueprints – prototype logic',
+              'C++ plugin for UE5 and FastAPI middleware (Llama 3) – AI dialogue',
+              'ElevenLabs and MetaHuman – character voice and facial animation',
+              'ChromaDB (RAG) and a Neo4j graph – character memory',
+              'Docker',
               'Graphic tools – photobashing and editing of source materials',
               'Historical materials as the narrative foundation',
             ],
