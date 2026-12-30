@@ -1,0 +1,20 @@
+---
+// One card per post, clickable as a whole through the stretched title link.
+import PostMeta from './PostMeta.astro';
+import { type BlogPost, postPath } from '../../utils/blog';
+
+interface Props {
+  post: BlogPost;
+  heading?: 'h2' | 'h3';
+}
+
+const { post, heading: Heading = 'h2' } = Astro.props;
+---
+
+<article class="relative flex flex-col gap-3 p-6 bg-card border border-line transition-[border-color] has-[[data-card-link]:hover]:border-accent-2">
+  <Heading class="text-2xl font-bold text-fg wrap-break-word">
+    <a href={postPath(post)} data-card-link class="after:absolute after:inset-0">{post.data.title}</a>
+  </Heading>
+  <p class="text-body max-w-[65ch] leading-relaxed">{post.data.description}</p>
+  <PostMeta post={post} />
+</article>

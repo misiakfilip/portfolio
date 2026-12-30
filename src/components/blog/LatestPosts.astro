@@ -1,0 +1,31 @@
+---
+// Home page section with the newest posts. Nothing is rendered while there are none.
+import PostCard from './PostCard.astro';
+import { useTranslations, type Lang } from '../../i18n';
+import { type BlogPost, blogPath } from '../../utils/blog';
+import { container, secondaryButton, sectionTitle } from '../../utils/ui';
+
+interface Props {
+  lang: Lang;
+  posts: BlogPost[];
+}
+
+const { lang, posts } = Astro.props;
+const t = useTranslations(lang).blog;
+---
+
+{posts.length > 0 && (
+  <section id="blog" class="py-16 scroll-mt-16">
+    <div class={container}>
+      <h2 class={sectionTitle}>{t.latestTitle}</h2>
+      <ul class="grid gap-6 list-none mb-8">
+        {posts.map((post) => (
+          <li>
+            <PostCard post={post} heading="h3" />
+          </li>
+        ))}
+      </ul>
+      <a href={blogPath(lang)} class={secondaryButton}>{t.allPosts}</a>
+    </div>
+  </section>
+)}

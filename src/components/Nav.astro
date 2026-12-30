@@ -4,37 +4,51 @@
 import { Menu, X } from 'lucide-react';
 import { localizedPath, otherLang, useTranslations, type Lang } from '../i18n';
 import ThemeToggle from './ThemeToggle.astro';
+import { blogPath, hasBlog } from '../utils/blog';
 import { container, iconButton, secondaryButton } from '../utils/ui';
 
 interface Props {
   lang: Lang;
   name: string;
   /** Language-neutral route of the current page, used by the language link. */
-  path: string;
+  path?: string;
+  /** Language link target for pages whose counterpart is not at the same route (blog). */
+  languageHref?: string;
+  /** On the home page section links are anchors; elsewhere they lead to the home page. */
+  home?: boolean;
 }
 
-const { lang, name, path } = Astro.props;
+const { lang, name, path = '/', home = false } = Astro.props;
 const t = useTranslations(lang).nav;
 const SECTIONS = ['home', 'about', 'education', 'projects', 'contact'] as const;
 const other = otherLang(lang);
+const languageHref = Astro.props.languageHref ?? localizedPath(other, path);
+const sectionHref = (section: string) => `${home ? '' : localizedPath(lang)}#${section}`;
+const items = SECTIONS.map((section) => ({ href: sectionHref(section), label: t[section] }));
+// Blog sits before Contact, and only once there is something to read.
+const withBlog = await hasBlog(lang);
+if (withBlog) items.splice(-1, 0, { href: blogPath(lang), label: t.blog });
+// With the extra link the row no longer fits at 768px, so the menu button stays up to `lg`.
+const desktopOnly = withBlog ? 'hidden lg:flex' : 'hidden md:flex';
+const mobileOnly = withBlog ? 'lg:hidden' : 'md:hidden';
 ---
 
 <nav aria-label={t.label} class="fixed top-0 left-0 right-0 z-50 glass border-b border-line">
   <div class={`${container} py-3`}>
     <div class="flex items-center justify-between gap-4">
-      <a href="#home" class="inline-flex items-center min-h-11 text-xl sm:text-2xl font-bold text-fg hover:text-accent transition-[color]">
+      <a href={sectionHref('home')} class="inline-flex items-center min-h-11 text-xl sm:text-2xl font-bold text-fg hover:text-accent transition-[color]">
         {name}
       </a>
 
-      <div class="hidden md:flex items-center gap-6">
-        {SECTIONS.map((section) => (
-          <a href={`#${section}`} class="inline-flex items-center min-h-11 text-body hover:text-accent transition-[color] font-medium">
-            {t[section]}
+      <div class:list={[desktopOnly, 'items-center gap-6']}>
+        {items.map(({ href, label }) => (
+          <a href={href} class="inline-flex items-center min-h-11 text-body hover:text-accent transition-[color] font-medium">
+            {label}
           </a>
         ))}
         <ThemeToggle label={t.theme} />
         <a
-          href={localizedPath(other, path)}
+          href={languageHref}
           hreflang={other}
           aria-label={t.switchLabel}
           class={secondaryButton}
@@ -43,7 +57,7 @@ const other = otherLang(lang);
         </a>
       </div>
 
-      <div class="flex items-center gap-1 md:hidden">
+      <div class:list={['flex items-center gap-1', mobileOnly]}>
         <ThemeToggle label={t.theme} />
         <details id="mobile-nav" class="group">
           <summary aria-label={t.menu} class={`${iconButton} list-none cursor-pointer [&::-webkit-details-marker]:hidden`}>
@@ -52,13 +66,13 @@ const other = otherLang(lang);
           </summary>
           <div id="mobile-menu" class="absolute left-0 right-0 top-full bg-panel border-y border-line shadow-(--shadow-float)">
             <div class="px-4 sm:px-6 py-4 space-y-1">
-              {SECTIONS.map((section) => (
-                <a href={`#${section}`} class="flex items-center min-h-11 text-body hover:text-accent">
-                  {t[section]}
+              {items.map(({ href, label }) => (
+                <a href={href} class="flex items-center min-h-11 text-body hover:text-accent">
+                  {label}
                 </a>
               ))}
               <a
-                href={localizedPath(other, path)}
+                href={languageHref}
                 hreflang={other}
                 aria-label={t.switchLabel}
                 class={secondaryButton}

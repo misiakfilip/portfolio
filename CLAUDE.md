@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Projekt
-Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna strona główna z sekcjami (Hero, About, Education, Achievements, Tech, Featured projects, Portfolio/GitHub repos, Contact) oraz podstrony projektów. Treść jest w `src/config.ts` (zawiera markery `ZMIEŃ` do uzupełnienia).
+Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna strona główna z sekcjami (Hero, About, Education, Achievements, Tech, Featured projects, Portfolio/GitHub repos, Latest posts, Contact), podstrony projektów i blog. Treść jest w `src/config.ts` (zawiera markery `ZMIEŃ` do uzupełnienia).
 
 ## Stack
 - Astro 7.4 (Vite 8, kompilator Rust) (output statyczny, bez adaptera), React 19.2 (`@astrojs/react` 7.1), Tailwind 4.3 (`@tailwindcss/vite`, konfiguracja tylko w `global.css`), lucide-react, `marked` + `dompurify` (tylko modal README, ładowane dynamicznie), TypeScript.
@@ -23,6 +23,15 @@ Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna
 - Teksty UI: `src/i18n/{pl,en}.ts` (typ `Dictionary` z `pl.ts` wymusza ten sam kształt), helpery `useTranslations`, `localizedPath`, `otherLang` w `src/i18n/index.ts`. Treści projektów: `src/i18n/projects.ts`; dane osobowe w `src/config.ts` kluczowane `pl`/`en`.
 - `<html lang>`, `hreflang` (pl/en/x-default), canonical i `og:locale` ustawia `SeoHead` na podstawie propsów `lang` i `path` (ścieżka bez prefiksu języka).
 
+## Blog
+- Wpisy: `src/content/blog/{pl,en}/<slug>.md(x)`, schemat w `src/content.config.ts`, tagi w `src/data/blog.ts`. Szablony `_szablon-*` nie są budowane; instrukcja: skill `write-blog-post`.
+- Logika i ścieżki: `src/utils/blog.ts`; komponenty `src/components/blog/`; strony `src/pages/{blog,en/blog}/`, RSS `src/pages/[...lang]/rss.xml.ts`; JSON-LD `src/utils/schema.ts`.
+- URL: `/blog/`, `/blog/strona/2/`, `/en/blog/page/2/`, `/blog/<slug>/`, `/blog/tag/<tag>/` (noindex), `/rss.xml`, `/en/rss.xml`.
+- Język bez opublikowanych wpisów nie ma stron bloga, RSS, linku w nawigacji ani sekcji na stronie głównej. Tłumaczenia łączy `translationKey`.
+- Linki wewnętrzne w Markdownie muszą zaczynać się od `/portfolio/`.
+- Testy: `npm run build:fixtures` buduje wpisy z `tests/fixtures/blog` do `dist-blog/` (wymagane przed `test:e2e`, projekt `blog`, port 4398).
+- Lighthouse CI nie obejmuje bloga. Przy pierwszym wpisie dodaj jego URL i listę do `lighthouserc.json` i macierzy `lighthouse`.
+
 ## Motyw
 - Przełącznik jasny/ciemny: klasa `dark` na `<html>` (`@custom-variant dark` w `global.css`), ustawiana przed renderem przez `ThemeScript` (localStorage `theme`, w razie braku `prefers-color-scheme`), przycisk `ThemeToggle` (mały skrypt, bez Reacta).
 - Kolory przez tokeny semantyczne w `global.css` (`text-fg`, `text-body`, `text-muted`, `bg-card`, `border-line`, `text-accent`, `text-accent-2`, `bg-chip text-chip-fg`) – bez par `dark:`; obie palety mają kontrast >= 4.5:1 (axe `color-contrast` = 0 w obu). Tło strony jest też w `body` (`--page`), bo axe nie widzi gradientu `fixed`.
@@ -33,6 +42,7 @@ Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna
 - `npm run dev` – serwer dev
 - `npm run check` – typy (`astro check`)
 - `npm run build` – build do `dist/`
+- `npm run build:fixtures` – build z testowymi wpisami bloga do `dist-blog/`
 - `npm run preview` – podgląd buildu
 - `npx astro check` – typy (0 errors / 0 warnings / 0 hints), `npm run test:images` – budżet rozmiaru obrazów w `dist/`, `npm run test:dist` – skan `dist/**/*.html` pod kątem prefiksu `/portfolio/`.
 
@@ -53,7 +63,7 @@ Osobista strona wizytówka/portfolio Filipa Misiaka (GitHub: misiakfilip). Jedna
 - Ścieżki absolutne (`/favicon.svg`, `/projects/...`, `/downloads/...`) nie uwzględniają `base: /portfolio`; używaj `import.meta.env.BASE_URL` z poprawnym ukośnikiem.
 - Dodając projekt: wpis w `src/i18n/projects.ts` (pl+en), wpis w `src/config.ts` (`featuredProjects` pl+en, `slug` gdy jest podstrona), obrazy w `src/assets/projects/` (+ `imageAlts` w `projects.ts`).
 - Nie ma formularza kontaktowego (tylko `mailto`), nie ma analityki ani ciasteczek.
-- Nie commituj `dist/`, `.astro/`, `node_modules/`.
+- Nie commituj `dist/`, `dist-blog/`, `.astro/`, `node_modules/`.
 
 ## Testy i raporty
 Testy w `tests/e2e/` mockują `api.github.com` (fixture w `helpers.ts`); nie zależą od limitu API. Preview na porcie 4399, base `/portfolio/`; wyniki i screenshoty (jasny/ciemny) w `test-results/raporty/` (lokalnie, w .gitignore).

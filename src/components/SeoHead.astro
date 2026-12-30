@@ -6,19 +6,37 @@ interface Props {
   title: string;
   description: string;
   lang: Lang;
-  /** Language-neutral route (e.g. "/projects/Arct"); enables hreflang alternates. Omit for pages without a translation. */
+  /** Language-neutral route (e.g. "/projects/Arct") that exists in every language: canonical and hreflang. */
   path?: string;
+  /** Language-neutral route per language, for pages whose translations differ or may be missing (blog). */
+  alternates?: Partial<Record<Lang, string>>;
+  /** Absolute canonical override (cross-posted article). Default: the page's own URL. */
+  canonical?: string;
   noindex?: boolean;
+  type?: 'website' | 'article';
+  /** Open Graph image. */
+  image?: { src: string; width: number; height: number; alt: string };
+  /** Base-aware path of the feed to announce. */
+  rss?: string;
+  jsonLd?: ReadonlyArray<Record<string, unknown>>;
 }
-const { title, description, lang, path, noindex = false } = Astro.props;
+const { title, description, lang, path, noindex = false, type = 'website', image, rss, jsonLd = [] } = Astro.props;
 // Directory-style URLs with a trailing slash, matching the sitemap and what GitHub Pages finally serves.
 const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const abs = (p: string) => new URL(withSlash(p), Astro.site).href;
-const canonical = abs(path ? localizedPath(lang, path) : Astro.url.pathname);
-const alternates = path
-  ? [...(Object.keys(languages) as Lang[]).map((l) => ({ hreflang: l, href: abs(localizedPath(l, path)) })),
-     { hreflang: 'x-default', href: abs(localizedPath('pl', path)) }]
-  : [];
+const canonical = Astro.props.canonical ?? abs(path ? localizedPath(lang, path) : Astro.url.pathname);
+const routes: Partial<Record<Lang, string>> | undefined =
+  Astro.props.alternates ?? (path ? { pl: path, en: path } : undefined);
+const alternates =
+  routes && !noindex
+    ? (Object.keys(languages) as Lang[]).flatMap((l) =>
+        routes[l] ? [{ hreflang: l as string, href: abs(localizedPath(l, routes[l])) }] : [],
+      )
+    : [];
+const xDefault = alternates.find((a) => a.hreflang === 'pl');
+if (xDefault) alternates.push({ hreflang: 'x-default', href: xDefault.href });
+// '<' is escaped so a value can never close the <script> element.
+const json = (item: unknown) => JSON.stringify(item).replace(/</g, '\\u003c');
 ---
 
 <meta name="description" content={description} />
@@ -26,14 +44,24 @@ const alternates = path
 <link rel="canonical" href={canonical} />
 {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 {noindex && <meta name="robots" content="noindex" />}
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
 <meta property="og:site_name" content="Filip Misiak" />
 <meta property="og:locale" content={ogLocale[lang]} />
-{path && <meta property="og:locale:alternate" content={ogLocale[otherLang(lang)]} />}
+{routes?.[otherLang(lang)] && <meta property="og:locale:alternate" content={ogLocale[otherLang(lang)]} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <!-- TODO(owner): dodaj obraz 1200x630 (public/og.png) i og:image / twitter:image -->
-<meta name="twitter:card" content="summary" />
+{image && (
+  <>
+    <meta property="og:image" content={new URL(image.src, Astro.site).href} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+  </>
+)}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
+{rss && <link rel="alternate" type="application/rss+xml" title={title} href={new URL(rss, Astro.site).href} />}
+{jsonLd.map((item) => <script is:inline type="application/ld+json" set:html={json(item)} />)}

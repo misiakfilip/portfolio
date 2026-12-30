@@ -1,0 +1,107 @@
+---
+// A post: header (title, description, dates, tags), optional hero image, Markdown/MDX body in `.prose`.
+// SEO: seoTitle/seoDescription override, `canonical` for cross-posts, a 1200×630 Open Graph image cut from
+// the hero image, BlogPosting and BreadcrumbList JSON-LD. hreflang only when both versions are indexable.
+import { getImage, Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../Nav.astro';
+import Footer from '../Footer.astro';
+import PostMeta from './PostMeta.astro';
+import { config } from '../../config';
+import { localizedPath, useTranslations, type Lang } from '../../i18n';
+import {
+  type BlogPost, blogPath, getTranslation, isPostIndexable, otherBlogHref, postPath, postRoute, rssPath,
+} from '../../utils/blog';
+import { blogPosting, breadcrumbList } from '../../utils/schema';
+import { container } from '../../utils/ui';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { title, description, lang, pubDate, updatedDate, tags, heroImage, heroAlt, seoTitle, seoDescription, canonical } =
+  post.data;
+const { Content } = await render(post);
+const dictionary = useTranslations(lang);
+const t = dictionary.blog;
+const site = Astro.site!;
+const path = postPath(post);
+
+const translation = await getTranslation(post);
+const alternates =
+  translation && isPostIndexable(post) && isPostIndexable(translation)
+    ? ({ [lang]: postRoute(post), [translation.data.lang]: postRoute(translation) } as Partial<Record<Lang, string>>)
+    : undefined;
+
+const ogImage = heroImage
+  ? await getImage({ src: heroImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+  : undefined;
+
+const jsonLd = [
+  blogPosting(site, {
+    title,
+    description,
+    path,
+    lang,
+    pubDate,
+    updatedDate,
+    image: ogImage?.src,
+    keywords: tags.map((tag) => t.tags[tag]),
+  }),
+  breadcrumbList(site, [
+    { name: dictionary.nav.home, path: localizedPath(lang) },
+    { name: t.title, path: blogPath(lang) },
+    { name: title, path },
+  ]),
+];
+---
+
+<Layout
+  title={`${seoTitle ?? title} - ${dictionary.meta.projectTitleSuffix}`}
+  description={seoDescription ?? description}
+  lang={lang}
+  canonical={canonical}
+  alternates={alternates}
+  noindex={!isPostIndexable(post)}
+  type="article"
+  image={ogImage && heroAlt ? { src: ogImage.src, width: 1200, height: 630, alt: heroAlt } : undefined}
+  rss={rssPath(lang)}
+  jsonLd={jsonLd}
+>
+  <Nav slot="nav" lang={lang} name={config.name} languageHref={translation ? postPath(translation) : await otherBlogHref(lang)} />
+
+  <article class={`${container} pt-28 md:pt-32 pb-16`}>
+    <header class="pb-10">
+      <h1 class="text-3xl md:text-5xl font-bold text-fg mb-6 max-w-4xl wrap-break-word">{title}</h1>
+      <p class="text-lg text-body mb-4 max-w-[65ch]">{description}</p>
+      <PostMeta post={post} />
+    </header>
+
+    {heroImage && heroAlt && (
+      <Image
+        src={heroImage}
+        alt={heroAlt}
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 56rem) 56rem, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="mb-12 h-auto w-full max-w-4xl border border-line"
+      />
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <Footer slot="footer" lang={lang} />
+</Layout>
+
+<script>
+  // Wide code blocks and tables scroll sideways: they must be reachable by keyboard.
+  document.querySelectorAll<HTMLElement>('.prose pre, .prose table').forEach((el) => {
+    if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
+  });
+</script>

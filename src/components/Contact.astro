@@ -8,9 +8,11 @@ interface Props {
   email: string;
   github: string;
   linkedin: string;
+  /** Solid background, to keep the section alternation when the blog section is shown. */
+  solid?: boolean;
 }
 
-const { lang, email, github, linkedin } = Astro.props;
+const { lang, email, github, linkedin, solid = false } = Astro.props;
 const t = useTranslations(lang).contact;
 const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
 const links = [
@@ -20,7 +22,7 @@ const links = [
 ];
 ---
 
-<section id="contact" class="py-16 scroll-mt-16">
+<section id="contact" class:list={['py-16 scroll-mt-16', solid && 'section-solid']}>
   <div class={`${container} grid gap-x-12 gap-y-8 md:grid-cols-2 md:items-center`}>
     <div>
       <h2 class={sectionTitle}>{t.title}</h2>

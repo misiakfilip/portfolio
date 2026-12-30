@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:fixtures": "node tests/blog-fixtures.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
@@ -20,7 +21,9 @@
     "test:lhci": "lhci autorun"
   },
   "dependencies": {
+    "@astrojs/mdx": "~8.1.6",
     "@astrojs/react": "^7.1.9",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.5",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.2.7",

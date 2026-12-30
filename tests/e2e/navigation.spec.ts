@@ -71,10 +71,16 @@ test('menu mobilne: Escape zamyka menu', async ({ page, viewport }) => {
   await expect(page.locator('#mobile-menu')).toBeHidden();
 });
 
+test('link Blog jest w nawigacji tylko wtedy, gdy sa wpisy', async ({ page, request }) => {
+  await page.goto('');
+  const hasBlog = (await request.get('blog/')).status() === 200;
+  await expect(page.locator('#mobile-menu a[href$="/blog/"]')).toHaveCount(hasBlog ? 1 : 0);
+});
+
 test('menu mobilne zawiera te same pozycje i link jezyka co nawigacja desktop', async ({ page }) => {
   await page.goto('');
   const hrefs = (sel: string) => page.locator(sel).evaluateAll(els => els.map(e => e.getAttribute('href')));
-  const desktop = await hrefs(`${desktopLinks}, nav > div > div > div.hidden > a[hreflang]`);
+  const desktop = await hrefs('nav > div > div > div.hidden > a');
   const mobile = await hrefs('#mobile-menu a');
   expect(desktop.length).toBeGreaterThan(IDS.length);
   expect(mobile).toEqual(desktop);

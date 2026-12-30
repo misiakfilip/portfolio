@@ -1,20 +1,17 @@
 ---
-import { useTranslations, type Lang } from '../i18n';
+import { useTranslations } from '../i18n';
+import type { ComponentProps } from 'astro/types';
+import SeoHead from '../components/SeoHead.astro';
 
-interface Props {
-  title: string;
-  description?: string;
-  lang?: Lang;
-  /** Language-neutral route, used for hreflang alternates. */
-  path?: string;
-  noindex?: boolean;
-}
+type Props = Omit<ComponentProps<typeof SeoHead>, 'description' | 'lang'> &
+  Partial<Pick<ComponentProps<typeof SeoHead>, 'description' | 'lang'>>;
+
 import "../styles/global.css";
 import Background from '../components/Background.astro';
 import ThemeScript from '../components/ThemeScript.astro';
-import SeoHead from '../components/SeoHead.astro';
 import { withBase } from '../utils/withBase';
-const { title, lang = 'pl', path, noindex = false } = Astro.props;
+const { lang = 'pl', ...seo } = Astro.props;
+const { title } = seo;
 const description = Astro.props.description ?? useTranslations(lang).meta.homeDescription;
 ---
 
@@ -22,14 +19,13 @@ const description = Astro.props.description ?? useTranslations(lang).meta.homeDe
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <SeoHead title={title} description={description} lang={lang} path={path} noindex={noindex} />
+    <SeoHead {...seo} description={description} lang={lang} />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <ThemeScript />
-
-    <link rel="preconnect" href="https://api.github.com" crossorigin />
+    <slot name="head" />
   </head>
   <body class="min-h-screen relative overflow-x-hidden">
     <Background />

@@ -1,0 +1,10 @@
+---
+import BlogListPage from '../../components/blog/BlogListPage.astro';
+import { listPaths, type ListingPage } from '../../utils/blog';
+
+export const getStaticPaths = () => listPaths('pl');
+
+const { page } = Astro.props as { page: ListingPage };
+---
+
+<BlogListPage lang="pl" page={page} />
