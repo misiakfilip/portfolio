@@ -1,0 +1,20 @@
+---
+import { config } from '../config';
+import { useTranslations, type Lang } from '../i18n';
+import { container } from '../utils/ui';
+
+interface Props {
+  lang: Lang;
+  /** Solid background; off when the section above is already solid. */
+  solid?: boolean;
+}
+
+const { lang, solid = true } = Astro.props;
+const t = useTranslations(lang).footer;
+---
+
+<footer class:list={['py-8', solid && 'section-solid']}>
+  <div class={`${container} text-muted`}>
+    <p>© {new Date().getFullYear()} {config.name}. {t.rights}</p>
+  </div>
+</footer>

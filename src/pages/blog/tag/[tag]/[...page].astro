@@ -1,0 +1,11 @@
+---
+import BlogListPage from '../../../../components/blog/BlogListPage.astro';
+import type { BlogTag } from '../../../../data/blog';
+import { type ListingPage, tagPaths } from '../../../../utils/blog';
+
+export const getStaticPaths = () => tagPaths('pl');
+
+const { page } = Astro.props as { page: ListingPage };
+---
+
+<BlogListPage lang="pl" page={page} tag={Astro.params.tag as BlogTag} />

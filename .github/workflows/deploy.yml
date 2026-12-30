@@ -65,6 +65,20 @@ jobs:
       - name: Check image budget
         run: npm run test:images
 
+      # Osobny build z testowymi wpisami (tests/fixtures/blog) dla e2e bloga; nie jest wdrazany
+      - name: Build blog fixtures
+        run: |
+          npm run build:fixtures
+          npm run test:dist -- dist-blog
+          npm run test:images -- dist-blog
+
+      - name: Upload blog fixtures build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-blog
+          path: dist-blog/
+          retention-days: 1
+
       - name: Upload build for tests
         uses: actions/upload-artifact@v4
         with:
@@ -112,6 +126,12 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Download blog fixtures build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-blog
+          path: dist-blog
 
       - name: Cache Playwright browsers
         uses: actions/cache@v4

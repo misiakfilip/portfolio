@@ -8,6 +8,10 @@ import Timeline from './Timeline.astro';
 import FeaturedProjects from './FeaturedProjects.astro';
 import Contact from './Contact.astro';
 import GitHubRepos from './GitHubRepos';
+import LatestPosts from './blog/LatestPosts.astro';
+import Footer from './Footer.astro';
+import { getPosts } from '../utils/blog';
+import { LATEST_POSTS } from '../data/blog';
 import { config } from '../config';
 import { useTranslations, type Lang } from '../i18n';
 import { container, sectionTitle } from '../utils/ui';
@@ -32,10 +36,12 @@ const education = config.education[lang].map((e) => ({
   organization: e.school,
   organizationUrl: e.website,
 }));
+const posts = (await getPosts(lang)).slice(0, LATEST_POSTS);
 ---
 
 <Layout title={t.meta.homeTitle} description={t.meta.homeDescription} lang={lang} path="/">
-  <Nav slot="nav" lang={lang} name={config.name} path="/" />
+  <link slot="head" rel="preconnect" href="https://api.github.com" crossorigin />
+  <Nav slot="nav" lang={lang} name={config.name} home />
 
   <Hero
     lang={lang}
@@ -82,11 +88,15 @@ const education = config.education[lang].map((e) => ({
     </div>
   </section>
 
-  <Contact lang={lang} email={config.social.email} github={config.social.github} linkedin={config.social.linkedin} />
+  <LatestPosts lang={lang} posts={posts} />
 
-  <footer slot="footer" class="section-solid py-8">
-    <div class={`${container} text-muted`}>
-      <p>© {new Date().getFullYear()} {config.name}. {t.footer.rights}</p>
-    </div>
-  </footer>
+  <Contact
+    solid={posts.length > 0}
+    lang={lang}
+    email={config.social.email}
+    github={config.social.github}
+    linkedin={config.social.linkedin}
+  />
+
+  <Footer slot="footer" lang={lang} solid={posts.length === 0} />
 </Layout>

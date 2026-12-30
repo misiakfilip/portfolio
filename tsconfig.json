@@ -5,7 +5,8 @@
     "**/*"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    "dist-blog"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",

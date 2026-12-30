@@ -1,0 +1,32 @@
+---
+// Published and updated dates, then tag links. On a card the tags sit above the stretched title link.
+import FormattedDate from './FormattedDate.astro';
+import { useTranslations } from '../../i18n';
+import { type BlogPost, tagPath } from '../../utils/blog';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { lang, pubDate, updatedDate, tags } = post.data;
+const t = useTranslations(lang).blog;
+---
+
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-muted">
+  <p>{t.published} <FormattedDate date={pubDate} lang={lang} /></p>
+  {updatedDate && (
+    <p>{t.updated} <FormattedDate date={updatedDate} lang={lang} /></p>
+  )}
+  {tags.length > 0 && (
+    <ul aria-label={t.tagsLabel} class="relative z-10 flex flex-wrap gap-x-4 list-none">
+      {tags.map((tag) => (
+        <li>
+          <a href={tagPath(lang, tag)} class="inline-flex items-center justify-center min-h-11 min-w-11 text-accent hover:underline">
+            {t.tags[tag]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

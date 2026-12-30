@@ -1,6 +1,6 @@
 # ANTI-SLOP Design
 
-Rules for the Astro portfolio (`misiakfilip.github.io/portfolio`): a home page and project subpages, two languages (PL at `/`, EN at `/en/`), light and dark themes. Current state and open findings are in `docs/DESIGN.md`.
+Rules for the Astro portfolio (`misiakfilip.github.io/portfolio`): a home page, project subpages and a blog, two languages (PL at `/`, EN at `/en/`), light and dark themes. Current state and open findings are in `docs/DESIGN.md`.
 
 Use only the tokens in `src/styles/global.css`. Never hardcode colours, radii, shadows or fonts, and never use default Tailwind palette colours (hex copies of them included). One styling system: Tailwind classes in the markup, no scoped `<style>` blocks that redefine tokens, no inline `style` colours (exception: GitHub language dots in `src/components/GitHubRepos.tsx` and `RepoModal.tsx`, whose colour is data).
 

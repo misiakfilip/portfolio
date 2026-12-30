@@ -1,0 +1,15 @@
+---
+// "3 grudnia 2026" / "3 December 2026". Frontmatter dates parse as UTC midnight, so format in UTC: the
+// build machine's time zone must not move the day.
+import type { Lang } from '../../i18n';
+
+interface Props {
+  date: Date;
+  lang: Lang;
+}
+
+const { date, lang } = Astro.props;
+const text = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+---
+
+<time datetime={date.toISOString().slice(0, 10)} class="tabular-nums">{text}</time>

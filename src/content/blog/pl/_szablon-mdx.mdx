@@ -1,0 +1,35 @@
+---
+# SZABLON WPISU MDX: tylko gdy wpis potrzebuje komponentu (np. filmu z YouTube).
+# W pozostałych przypadkach użyj _szablon-artykulu.md. Frontmatter jak w tamtym szablonie.
+title: 'Tytuł wpisu MDX do 70 znaków'
+description: 'Konkretne streszczenie do 160 znaków.'
+lang: pl
+pubDate: 2026-12-30
+draft: true
+tags: ['guide']
+noindex: false
+---
+
+import YouTubeVideo from '../../../components/project/YouTubeVideo.astro';
+
+{/*
+  Dozwolone są statyczne komponenty z src/components, bez wysp (client:*) i bez zasobów z zewnątrz przy
+  wejściu na stronę. YouTubeVideo łączy się z YouTube dopiero po kliknięciu. Podmień videoId (11 znaków).
+*/}
+
+Pierwszy akapit z główną frazą.
+
+## Sekcja
+
+Treść w Markdownie działa tak samo jak w pliku `.md`.
+
+<YouTubeVideo
+  videoId="XXXXXXXXXXX"
+  title="Nagranie rozgrywki"
+  notice="Odtworzenie filmu połączy przeglądarkę z YouTube (Google), który może zapisać dane na urządzeniu."
+  loadLabel="Załaduj film"
+/>
+
+## Kolejna sekcja
+
+Dalsza treść.

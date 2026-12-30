@@ -1,0 +1,69 @@
+---
+// The main listing (/blog/, /blog/strona/<n>/) and the tag listings (/blog/tag/<tag>/…) of one language.
+// Only page 1 of the main listing has hreflang; tag listings are noindex.
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../Nav.astro';
+import Footer from '../Footer.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import { config } from '../../config';
+import type { BlogTag } from '../../data/blog';
+import { localizedPath, otherLang, useTranslations, type Lang } from '../../i18n';
+import { format } from '../../i18n/format';
+import { BLOG_ROUTE, blogPath, hasBlog, type ListingPage, otherBlogHref, rssPath, tagPath } from '../../utils/blog';
+import { breadcrumbList } from '../../utils/schema';
+import { container } from '../../utils/ui';
+
+interface Props {
+  lang: Lang;
+  page: ListingPage;
+  tag?: BlogTag;
+}
+
+const { lang, page, tag } = Astro.props;
+const dictionary = useTranslations(lang);
+const t = dictionary.blog;
+
+const title = tag ? format(t.tagTitle, { tag: t.tags[tag] }) : t.title;
+const description = tag ? format(t.tagDescription, { tag: t.tags[tag] }) : t.description;
+const seoTitle = page.current > 1 ? format(t.pagedTitle, { title, n: page.current }) : title;
+
+const paired = !tag && page.current === 1 && (await hasBlog(otherLang(lang)));
+const jsonLd = [
+  breadcrumbList(Astro.site!, [
+    { name: dictionary.nav.home, path: localizedPath(lang) },
+    { name: t.title, path: blogPath(lang) },
+    ...(tag ? [{ name: title, path: tagPath(lang, tag) }] : []),
+  ]),
+];
+---
+
+<Layout
+  title={`${seoTitle} - ${dictionary.meta.projectTitleSuffix}`}
+  description={description}
+  lang={lang}
+  alternates={paired ? { pl: BLOG_ROUTE, en: BLOG_ROUTE } : undefined}
+  noindex={Boolean(tag)}
+  rss={rssPath(lang)}
+  jsonLd={jsonLd}
+>
+  <Nav slot="nav" lang={lang} name={config.name} languageHref={await otherBlogHref(lang)} />
+
+  <div class={`${container} pt-28 md:pt-32 pb-16 min-h-screen`}>
+    <header class="pb-12">
+      <h1 class="text-3xl md:text-5xl font-bold text-fg mb-6 wrap-break-word">{title}</h1>
+      <p class="text-lg text-body max-w-[65ch]">{description}</p>
+    </header>
+
+    <ul class="grid gap-6 list-none">
+      {page.posts.map((post) => (
+        <li>
+          <PostCard post={post} />
+        </li>
+      ))}
+    </ul>
+    <Pagination page={page} lang={lang} />
+  </div>
+
+  <Footer slot="footer" lang={lang} />
+</Layout>
